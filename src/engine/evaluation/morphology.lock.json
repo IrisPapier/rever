@@ -1,0 +1,18 @@
+{
+  "revision": "bde03b318a5a61d1a4973ab856404f1625b1c100",
+  "files": {
+    "src/engine/data/import-legacy.mjs": "8c5fe9ae231ae3a5c8379900c3a7dc69fb6d8abb",
+    "src/engine/data/lexicon.mjs": "6be3c6946f58ec5d1ed79c7f659d69d54393f48e",
+    "src/engine/data/sources.json": "d40c54a8fe169e5b6a1942b8a80ca88c59616e7d",
+    "src/engine/data/load-external-node.mjs": "0756e159bb03999b09ba2e56743835250403cc81",
+    "src/engine/data/federated-lexicon.mjs": "9123e665e911a399c3cd990173c96b6ab4827f91",
+    "data/linguistic-packs/manifest.json": "3f266b428206b6ed151199cde6a424b424e01d9b",
+    "data/linguistic-packs/esdb/Copyright.txt": "efca59787cec3cae06819a52eb8397a5ee81c8ac",
+    "data/linguistic-packs/specialist/ATTRIBUTION.md": "d67811366d079a3d8bf8332fdecccbd584b38519",
+    "data/linguistic-packs/specialist/TERMS.txt": "234f18280c7d22c873f49db706bfc24db2d7bc16"
+  },
+  "packs": {
+    "esdb/lexicon.json.gz": "e2cfdfa1718d45b9e11ef320f1788ef1abdd531dfea7b8d71c3c8fcb817a9bfd",
+    "specialist/morphology.json.gz": "0e17c8d406f5d3b1e08005287e793b030bb0ecac3b82733e8464ddeab43954a7"
+  }
+}

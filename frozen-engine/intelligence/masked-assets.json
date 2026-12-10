@@ -1,0 +1,9 @@
+{
+  "revision": "bb432e3f5502192ed482fae6a2bb0124ef61c51d",
+  "sha256": {
+    "tokenizer.json": "1649e42e2e4cc707159be564b62216cd3c21a0225fad65b04bed94477dd79083",
+    "onnx/model_quantized.onnx": "7aea99df87679b6efdece225e4d59cc1d72155d81a7ee13cb713ef2d8e7cfa5c",
+    "config.json": "3a25277042d349e961db367b533d01afc25a7a154c01db384ecad9ecf6a5cc26",
+    "README.md": "411833b61f08356ccad4efd5e21da82be62324f32f33565a90ee330d8d8962a1"
+  }
+}

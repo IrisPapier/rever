@@ -1,0 +1,64 @@
+{
+  "packs": [
+    {
+      "bytes": 12250,
+      "path": "quality.json.gz",
+      "records": 2199,
+      "sha256": "8d3b89b663f96f564b686353be4e78cdca0aed48a7b80d09bef1ae3713dd0408"
+    },
+    {
+      "bytes": 256174,
+      "path": "names.json.gz",
+      "records": 37769,
+      "sha256": "13ee9ef0561b4a74647219278becf319fba3d5e8a6b806272cf1a70ae5b70a61"
+    },
+    {
+      "bytes": 61395,
+      "path": "ipa-supplement.json.gz",
+      "records": 5454,
+      "sha256": "76fb4a75be5483c00756f62567b90398c1bc2b83d8cb62d6a325cad9f4fca210"
+    },
+    {
+      "bytes": 126628,
+      "path": "inferred-pronunciation.json.gz",
+      "records": 10209,
+      "sha256": "7a26387ec2e2d828f1c3227de346f4a0b32a7ec194908efce43aa46f3badd839"
+    }
+  ],
+  "sources": {
+    "census": {
+      "policy": "2010 Census rank <=20000 (ties retained)",
+      "sha256": "117c41cb4668727b7627b2845b6df3f83eb2a22a1813f42c0ff4bdcab86de135",
+      "url": "https://www2.census.gov/topics/genealogy/2010surnames/names.zip"
+    },
+    "ssa": {
+      "policy": "aggregate 1880\u20132025, top 20000 names",
+      "sha256": "cd78e975ed7bb358e018dd62fbe14ced89295e9581c49172ca4eedcb011b3724",
+      "url": "https://www.ssa.gov/oact/babynames/names.zip"
+    }
+  },
+  "stats": {
+    "names": {
+      "distinct_keys": 37769,
+      "new_over_core": 29423,
+      "sources": {
+        "census": 20009,
+        "esdb": 3833,
+        "ssa": 20000
+      }
+    },
+    "phonetics": {
+      "additional_either": 15622,
+      "additional_ipa": 5454,
+      "attested_cmu": 62465,
+      "core": 183702,
+      "inferred_arpabet": 10209
+    },
+    "quality": {
+      "quarantined": 1564,
+      "raw_retained": 183702,
+      "review": 2199
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,16 @@
+.DS_Store
+.local/
+.env
+.env.*
+__pycache__/
+node_modules/
+runtime/
+*.zip
+*.bundle
+*.gguf
+*.safetensors
+*.onnx
+
+# Locally constructed optional language data
+**/phonetic-resolver/moby.json.gz
+**/special-lexicon/moby.json.gz

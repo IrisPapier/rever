@@ -1,0 +1,6 @@
+{
+  "build": "8dfa077bff833c204e5bd11f53469ffaff369704",
+  "runtimeBuild": "d6b9901831db53b437ae81283a4f808a7685911f",
+  "releaseProfile": "gguf-base",
+  "strategy": "8858b853616299603e5b822d5a582c80994f5ed1"
+}

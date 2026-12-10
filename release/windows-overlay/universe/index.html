@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070b13">
+  <link rel="icon" type="image/png" sizes="48x48" href="./assets/orbit-icon.png">
+  <title>RÊVER · Literary Universe</title>
+  <link rel="stylesheet" href="./universe.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script type="module">
+if (document.documentElement.getAttribute('data-rever-boot') !== 'legacy-edge') {
+  import('./app.mjs').then(function (app) { return app.start(); }).then(function () {
+    document.getElementById('startup-status').hidden=true;
+    document.documentElement.setAttribute('data-rever-boot','ready');
+  }, function (error) {
+    document.getElementById('startup-message').textContent=String(error.message||error).slice(0,240);
+    document.documentElement.setAttribute('data-rever-boot','recovery');
+    console.error('Rêver startup',error);
+  });
+}
+</script>
+<script>
+// Only install missing methods used by the pinned universe and workbench.
+(function () {
+  function add(object, name, fn) {
+    if (typeof object[name] !== 'function') Object.defineProperty(object, name, {value:fn,configurable:true,writable:true});
+  }
+  add(Object, 'hasOwn', (object,key) => Object.prototype.hasOwnProperty.call(object,key));
+  add(Element.prototype, 'replaceChildren', function (...children) {
+    const group = document.createDocumentFragment();
+    group.append(...children);
+    this.textContent = '';
+    this.appendChild(group);
+  });
+  function at(i) { i=Math.trunc(Number(i))||0; return this[i<0 ? this.length+i : i]; }
+  add(Array.prototype,'at',at);
+  add(String.prototype,'at',at);
+  add(Array.prototype,'findLastIndex',function (test, that) {
+    for(let i=this.length-1;i>=0;i--) if(test.call(that,this[i],i,this)) return i;
+    return -1;
+  });
+  add(crypto,'randomUUID',function () {
+    const b=crypto.getRandomValues(new Uint8Array(16));
+    b[6]=(b[6]&15)|64;
+    b[8]=(b[8]&63)|128;
+    return Array.from(b,(v,i)=>([4,6,8,10].includes(i)?'-':'')+v.toString(16).padStart(2,'0')).join('');
+  });
+  add(AbortSignal,'timeout',function (ms) {
+    const c=new AbortController();
+    setTimeout(()=>c.abort(new DOMException('Timed out','TimeoutError')),ms);
+    return c.signal;
+  });
+  add(AbortSignal,'any',function (signals) {
+    const c=new AbortController();
+    function stop(signal) {
+      for(const item of signals) item.removeEventListener('abort',onabort);
+      c.abort(signal.reason);
+    }
+    function onabort(event) { stop(event.target); }
+    for(const signal of signals) {
+      if(signal.aborted) { stop(signal); break; }
+      signal.addEventListener('abort',onabort);
+    }
+    return c.signal;
+  });
+  add(Blob.prototype,'text',function () { return new Response(this).text(); });
+}());
+</script>
+</head>
+<body class="universe-open">
+<aside id="startup-status" aria-label="Rêver startup" role="status">
+<p id="startup-message">正在加载文学星海… / Loading the Literary Universe…</p>
+<p><a href="/universe/?view=list">列表 / List view</a>
+<a href="/language-workbench?studio=best">语言工作台 / Language Workbench</a></p></aside><script>
+(function () {
+  var message = document.getElementById('startup-message');
+  var root = document.documentElement;
+  var legacy = /(?:^| )Edge\//.test(navigator.userAgent);
+  if (legacy) {
+    root.setAttribute('data-rever-boot', 'legacy-edge');
+    message.textContent = '此设备使用的是旧版 Edge。请用 Chrome 或 Chromium 版 Microsoft Edge 打开同一地址。';
+    var copy = document.createElement('input');
+    copy.setAttribute('aria-label', 'Rêver 本机地址');
+    copy.readOnly = true;
+    copy.value = location.href;
+    copy.addEventListener('focus', function () { copy.select(); });
+    message.parentNode.insertBefore(copy, message.nextSibling);
+    return;
+  }
+  setTimeout(function () {
+    if (!root.getAttribute('data-rever-boot')) {
+      message.textContent = '页面尚未就绪。可以重试列表，或用 Chrome 或 Chromium 版 Microsoft Edge 打开。';
+    }
+  }, 7000);
+}());
+</script>
+  <header class="masthead">
+    <button class="wordmark" id="home">RÊVER</button>
+    <nav class="global" aria-label="RÊVER">
+      <button id="my-sky"></button>
+      <button id="tools"></button>
+      <button id="settings"></button>
+      <select id="locale"></select>
+    </nav>
+  </header>
+  <main id="experience">
+    <div id="sky">
+      <div id="space" aria-hidden="true"><div id="fallback" hidden></div></div>
+      <div id="labels"></div>
+    </div>
+    <div class="view">
+      <div class="intro" id="intro">
+        <p id="subtitle"></p>
+        <h1 id="heading" tabindex="-1"></h1>
+        <p id="hint"></p>
+        <p id="home-list-notice" hidden></p>
+        <button class="primary" id="explore"></button>
+        <button id="enable-3d" type="button" hidden></button>
+      </div>
+      <section class="shelf" id="shelf" hidden></section>
+      <button class="nursery-entry" id="nursery" hidden></button>
+      <details id="view-controls" class="view-controls" hidden>
+        <summary aria-describedby="view-keys"></summary>
+        <div class="view-control-panel" aria-describedby="view-keys">
+          <div class="view-control-buttons">
+            <button type="button" data-view="left">←</button>
+            <button type="button" data-view="up">↑</button>
+            <button type="button" data-view="down">↓</button>
+            <button type="button" data-view="right">→</button>
+            <button type="button" data-view="out">−</button>
+            <button type="button" data-view="in">+</button>
+          </div>
+          <button type="button" data-view="reset" class="view-reset"></button>
+          <p id="view-keys" class="help"></p>
+        </div>
+      </details>
+      <div class="free-flight-panel" id="free-flight-panel" hidden>
+        <p class="help" id="free-flight-keys" hidden></p>
+        <button id="free-flight-toggle" type="button" aria-pressed="false"></button>
+      </div>
+      <div class="flight" id="flight" hidden>
+        <span id="flight-label" role="status"></span>
+        <button id="skip"></button>
+      </div>
+    </div>
+    <nav class="destinations" id="destinations" aria-label="Destinations"></nav>
+  </main>
+  <footer class="footer">
+    <span id="tagline"></span>
+    <div class="sky-credits">
+      <small id="sky-credit" hidden>
+        <a href="https://esahubble.org/images/heic0506a/" target="_blank" rel="noopener noreferrer">M51 · NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA)</a>
+        · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+        · <span id="sky-treatment"></span>
+      </small>
+      <small id="nursery-credit" hidden>
+        <a href="https://esahubble.org/images/heic0702a/" target="_blank" rel="noopener noreferrer">NGC 602 · NASA, ESA and the Hubble Heritage Team (STScI/AURA)-ESA/Hubble Collaboration</a>
+        · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+        · <span id="nursery-treatment"></span>
+      </small>
+    </div>
+    <button id="credits"></button>
+  </footer>
+  <section id="studio" class="studio" hidden></section>
+  <dialog id="reader" aria-labelledby="reader-title"></dialog>
+  <dialog id="collection" aria-labelledby="collection-title"></dialog>
+  <dialog id="toolkit" aria-labelledby="toolkit-title"></dialog>
+  <dialog id="preferences" aria-labelledby="preferences-title"></dialog>
+  <dialog id="attribution" aria-labelledby="attribution-title"></dialog>
+  <p class="sr-only" id="announcement" role="status"></p>
+  <noscript>Enable JavaScript to explore the Literary Universe. 浏览文学星海需启用 JavaScript。</noscript>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "id": "ggml-org/Qwen3-4B-Instruct-2507-Q8_0-GGUF",
+  "base": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "e6f794d44f9395d0184a966c27b5ae99ea356fcb",
+  "file": "qwen3-4b-instruct-2507-q8_0.gguf",
+  "size": 4280403520,
+  "sha256": "ae916ede1c010a26955ee8ae2e908bf8815a3f135ec860439ab924701c69d5f1",
+  "vocabSha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "templateSha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+  "llamaVersion": "b7940",
+  "llamaCommit": "e6e934c5ea1540522171ec91eee05d37909286d1"
+}

@@ -1,0 +1,1160 @@
+{
+  "projectCodeSpdx": "AGPL-3.0-only",
+  "files": {
+    "Diagnostics-Rêver.command": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "Start-Rêver.command": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "app/name-lexicon.html": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "app/palindrome-editor.html": {
+      "spdx": "NOASSERTION",
+      "scope": "mixed-file",
+      "components": [
+        {
+          "content": "project program and wordGroups",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "content": "extraSpellings",
+          "terms": "docs/licensing/SCOWL-MIXED.md",
+          "licenceText": "third_party/SCOWL-COPYRIGHT.txt"
+        }
+      ]
+    },
+    "app/palindrome-notebook-release.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "app/palindrome-notebook-worker.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "app/palindrome-notebook.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "app/palindrome-product.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "app/palindrome-studio.css": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "app/palindrome-studio.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "app/rever.html": {
+      "spdx": "NOASSERTION",
+      "scope": "mixed-file",
+      "components": [
+        {
+          "content": "project program and wordGroups",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "content": "extraSpellings",
+          "terms": "docs/licensing/SCOWL-MIXED.md",
+          "licenceText": "third_party/SCOWL-COPYRIGHT.txt"
+        }
+      ]
+    },
+    "app/studio.css": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "app/studio.html": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "app/studio.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/app/rever.html": {
+      "spdx": "NOASSERTION",
+      "scope": "mixed-file",
+      "components": [
+        {
+          "content": "project program and wordGroups",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "content": "extraSpellings",
+          "terms": "docs/licensing/SCOWL-MIXED.md",
+          "licenceText": "third_party/SCOWL-COPYRIGHT.txt"
+        }
+      ]
+    },
+    "frozen-engine/intelligence/FormWorker.java": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/attachment.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/axis.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/campaign.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/campaign_leads.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/compare.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/contract.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/copywriting.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/diagnostics.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/direction.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/editorial.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/embeddings.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/engine.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/explore.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/expression.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/feasibility.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/form-gap.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/form-locations.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/gguf_runtime.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/guided.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/insertion.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/inventory.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/joint-mirror.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/joint-proof.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/lexical_copy.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/line-gap.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/local-forms.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/masked.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/meaning-worker.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/meaning.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/meter_decode.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror-centre.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror-clause.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror-compose.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror-frames.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror-gap.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror-images.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror-project.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror-reading.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror-review.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror-search.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror-voice.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/mirror_fluency.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/model.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/outer-index.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/peak_rss.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/reading_judge.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/readings.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/relation-worker.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/route-evidence.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/sense-choice.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/server.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/sign-copy.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/slot-form.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/sound-search.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/span-worker.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/spelling.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/stanza.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/studio_tasks.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/verse-form.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/word-browser.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/workbench.html": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/worker.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/intelligence/writing-checks.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/constraints/extensions.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/constraints/index.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/constraints/interfaces.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/constraints/readings.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/constraints/schema.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/abbreviation-profile.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/federated-lexicon.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/g2p-model.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/g2p-resolver.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/import-legacy.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/lexical-tools.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/lexicon.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/load-abbreviation-profile-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/load-external-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/load-g2p-resolver-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/load-lexical-tools-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/load-phonetic-resolver-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/load-special-lexicon-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/morphology-readings.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/phonetic-resolver.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/special-lexicon.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/evaluation/contracts.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/evaluation/index.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/evaluation/load-morphology-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/evaluation/local-agreement.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/evaluation/morphology.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/evaluation/vaps.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/search/palindrome-adapter.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/search/search-results.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/diagnostics.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/dictionary.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/function-words.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/grammar.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/harper.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/offline-forms.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/passage-context.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/scoped-diagnostics.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/studio.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/subject-parser.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/subject-parser.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/product/wordnet.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "integration/constraint-controls.js": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "integration/language-embed.css": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "integration/language-embed.js": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "integration/mirror.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "integration/release-profile.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "integration/verify-curation.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "integration/workbench-view.js": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "integration/workbench.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/final-release/galaxy-focus.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/final-submission/compile-ui.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-bridge/rever-llama.cpp": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/Diagnostics-Rever.cmd": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/Start-Rever-Chrome.cmd": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/Start-Rever.cmd": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/app/palindrome-editor.html": {
+      "spdx": "NOASSERTION",
+      "scope": "mixed-file",
+      "components": [
+        {
+          "content": "project program and wordGroups",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "content": "extraSpellings",
+          "terms": "docs/licensing/SCOWL-MIXED.md",
+          "licenceText": "third_party/SCOWL-COPYRIGHT.txt"
+        }
+      ]
+    },
+    "release/windows-overlay/app/palindrome-notebook-release.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/app/palindrome-notebook-worker.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/app/palindrome-notebook.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/app/palindrome-product.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/app/palindrome-studio.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/app/studio.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/frozen-engine/intelligence/campaign.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/frozen-engine/intelligence/engine.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/frozen-engine/intelligence/gguf_runtime.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/frozen-engine/intelligence/mirror-review.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/frozen-engine/intelligence/model.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/frozen-engine/intelligence/reading_judge.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/frozen-engine/intelligence/server.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/frozen-engine/intelligence/studio_tasks.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/frozen-engine/intelligence/worker.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/integration/constraint-controls.js": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/integration/language-embed.js": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/integration/workbench-view.js": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/integration/workbench.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/runtime-candidate/launch.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/runtime-candidate/report-hardware.ps1": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/runtime-candidate/windows-chrome.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/app.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/chinese-script.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/copy.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/domains.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/editor-suggestions.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/index.html": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/library.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/literary-reading.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/meaning.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/navigation.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/palindrome-settings.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/personal-keys.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/personal-storage.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/rhyme.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/scene.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/studio-writing.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/suggestions.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/vendor/OrbitControls.js": {
+      "spdx": "MIT",
+      "scope": "upstream-code-or-data",
+      "notice": "universe/THIRD_PARTY.md"
+    },
+    "release/windows-overlay/universe/vendor/globe-atmosphere.js": {
+      "spdx": "MIT",
+      "scope": "upstream-code-or-data",
+      "notice": "universe/THIRD_PARTY.md"
+    },
+    "release/windows-overlay/universe/verse.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "release/windows-overlay/universe/word-context.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "runtime-candidate/launch.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "scripts/serve-prototype.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "scripts/start-local.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/constraints/extensions.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/constraints/index.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/constraints/interfaces.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/constraints/readings.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/constraints/schema.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/abbreviation-profile.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/federated-lexicon.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/g2p-model.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/g2p-resolver.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/import-legacy.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/lexical-tools.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/lexicon.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/load-abbreviation-profile-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/load-external-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/load-g2p-resolver-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/load-lexical-tools-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/load-phonetic-resolver-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/load-special-lexicon-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/morphology-readings.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/phonetic-resolver.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/special-lexicon.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/evaluation/contracts.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/evaluation/index.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/evaluation/load-morphology-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/evaluation/local-agreement.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/evaluation/morphology.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/evaluation/vaps.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/search/palindrome-adapter.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/search/search-results.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/product/diagnostics.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/product/dictionary.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/product/function-words.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/product/grammar.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/product/harper.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/product/passage-context.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/product/scoped-diagnostics.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/product/studio.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/product/wordnet.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/app.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/catalog/selected-readings.mjs": {
+      "spdx": "Apache-2.0",
+      "scope": "upstream-code-or-data",
+      "notice": "universe/THIRD_PARTY.md"
+    },
+    "universe/chinese-script.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/copy.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/domains.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/editor-suggestions.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/export.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/index.html": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/language-service.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/library.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/licenses/opencc-LICENSE.txt": {
+      "spdx": "NOASSERTION",
+      "scope": "upstream-licence-text"
+    },
+    "universe/licenses/three-LICENSE.txt": {
+      "spdx": "NOASSERTION",
+      "scope": "upstream-licence-text"
+    },
+    "universe/licenses/three-globe-LICENSE.txt": {
+      "spdx": "NOASSERTION",
+      "scope": "upstream-licence-text"
+    },
+    "universe/literary-reading.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/meaning.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/navigation.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/palindrome-settings.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/personal-keys.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/personal-storage.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/personal-store.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/rhyme.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/scene.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/serve.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/static.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/studio-writing.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/suggestions.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/universe.css": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/vendor/OrbitControls.js": {
+      "spdx": "MIT",
+      "scope": "upstream-code-or-data",
+      "notice": "universe/THIRD_PARTY.md"
+    },
+    "universe/vendor/globe-atmosphere.js": {
+      "spdx": "MIT",
+      "scope": "upstream-code-or-data",
+      "notice": "universe/THIRD_PARTY.md"
+    },
+    "universe/vendor/globe-coordinates.js": {
+      "spdx": "MIT",
+      "scope": "upstream-code-or-data",
+      "notice": "universe/THIRD_PARTY.md"
+    },
+    "universe/vendor/opencc-STCharacters.txt": {
+      "spdx": "Apache-2.0",
+      "scope": "upstream-code-or-data",
+      "notice": "universe/THIRD_PARTY.md"
+    },
+    "universe/vendor/opencc-STPhrases.txt": {
+      "spdx": "Apache-2.0",
+      "scope": "upstream-code-or-data",
+      "notice": "universe/THIRD_PARTY.md"
+    },
+    "universe/vendor/three.core.min.js": {
+      "spdx": "MIT",
+      "scope": "upstream-code-or-data",
+      "notice": "universe/THIRD_PARTY.md"
+    },
+    "universe/vendor/three.module.min.js": {
+      "spdx": "MIT",
+      "scope": "upstream-code-or-data",
+      "notice": "universe/THIRD_PARTY.md"
+    },
+    "universe/verse.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/word-context.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "scripts/build-local-moby.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "scripts/build-phonetic-resolver.py": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "tools/build-mirror-data.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "src/engine/data/optional-moby-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "frozen-engine/src/engine/data/optional-moby-node.mjs": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "data/mirror-notebook/index.html": {
+      "spdx": "AGPL-3.0-only",
+      "scope": "project-program"
+    },
+    "universe/brand.mjs": {
+      "spdx": "NOASSERTION",
+      "scope": "code and brand copy",
+      "components": [
+        {
+          "content": "project program",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "content": "brand name and copy",
+          "terms": "TRADEMARKS.md"
+        }
+      ]
+    },
+    "release/windows-overlay/universe/brand.mjs": {
+      "spdx": "NOASSERTION",
+      "scope": "code and brand copy",
+      "components": [
+        {
+          "content": "project program",
+          "spdx": "AGPL-3.0-only"
+        },
+        {
+          "content": "brand name and copy",
+          "terms": "TRADEMARKS.md"
+        }
+      ]
+    },
+    "data/mirror-notebook/lexicon.mjs": {
+      "spdx": "NOASSERTION",
+      "scope": "mixed data components",
+      "components": [
+        {
+          "content": "wordfreq frequency-derived material including applicable filtering and ordering",
+          "spdx": "CC-BY-SA-4.0"
+        },
+        {
+          "content": "SCOWL, ESDB and SPECIALIST spelling and grammatical evidence",
+          "terms": "data/mirror-notebook/NOTICE.md"
+        }
+      ]
+    },
+    "universe/assets/orbit-icon.png": {
+      "spdx": "NOASSERTION",
+      "scope": "project brand image",
+      "terms": "TRADEMARKS.md"
+    },
+    "universe/catalog/works.mjs": {
+      "spdx": "NOASSERTION",
+      "scope": "public literary catalogue data",
+      "terms": "universe/THIRD_PARTY.md"
+    },
+    "universe/catalog/introductions.mjs": {
+      "spdx": "NOASSERTION",
+      "scope": "public literary catalogue data",
+      "terms": "universe/THIRD_PARTY.md"
+    }
+  }
+}

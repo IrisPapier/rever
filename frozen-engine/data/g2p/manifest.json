@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "path": "model.json.gz",
+  "bytes": 90622,
+  "sha256": "e6e4bd6ae10ad95bc3fa54a2758ed07a65b7cd48790c8786bc537b3ea16e751f",
+  "sourceSha256": "cce99f8de7fb83f490fd91f4951d0d133b4155abd556b71c9e619739fbda3319",
+  "protocolSha256": "47e7895ee1b04d202cb83ba0da2489435f4e925ea957eab8866cd0f1ff71d5f7",
+  "trainingWords": 93958,
+  "alignedVariants": 100573,
+  "gate": {
+    "minScore": -2,
+    "minMargin": 2
+  },
+  "source": "CMUdict, existing frozen pronunciation pack",
+  "status": "experimental opt-in inference; never attested"
+}

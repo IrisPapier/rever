@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "source": "Moby Pronunciator II",
+  "dialect": "unspecified; optional supplementary evidence",
+  "sourceSha256": "eab1c6dfda47178a36103041c118398c9a10ed1ce08c14d9d43865d60275b0d4",
+  "sourceUrl": "https://raw.githubusercontent.com/Hyneman/moby-project/672f6bdca054c42d375f065ffee87e8ceba0c242/moby/mpron/mobypron.unc",
+  "license": "author public-domain grant, 2001; Project Gutenberg #3205",
+  "path": "moby.json.gz",
+  "bytes": 512824,
+  "sha256": "6ae3917734d57d917765d3f25f597fa49d994142027d1f44c7fc2585e7b4e7eb",
+  "keys": 53256,
+  "variants": 53519,
+  "rawRows": 177267,
+  "rejected": 85100,
+  "cmuOverlap": 38511,
+  "acceptedRows": 53656
+}

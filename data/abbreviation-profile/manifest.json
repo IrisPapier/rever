@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "oldManifestSha256": "e07bf9545d230408b2ca038c87302fc51a719b0491b9a9f8e1ae8c2df55b4123",
+  "lexicalManifestSha256": "095c4acaabd7b5ffed8ccb1d3d71d0a81c273f4944d8cfcf62337613cf23bae4",
+  "wikidataAcquisition": {
+    "status": "partial-complete-records-only",
+    "sourceResponseSha256": "aec53be78b97dfaa06a74bd9e1202b218354da2b92dee855c9c02615caac71b8",
+    "completeRows": 3813,
+    "incompleteResultDiscarded": true
+  },
+  "wikidataRawSha256": "003e2664793cae271e3526c92dd055c64a7337dd4ae4247b07ccd172605a276b",
+  "wikidataSnapshotSha256": "e18d3d49633bafce3247e10a85df9d116320ba5b6e305e69d524f5f36fb0ea28",
+  "wikidataSnapshotBytes": 66717,
+  "packs": [
+    {
+      "path": "specialist.json.gz",
+      "kind": "specialist",
+      "bytes": 39720,
+      "sha256": "0d4ebd338efd0786437168411daf78b2346831ad9cf633cbff5dab184f709153"
+    },
+    {
+      "path": "targets.json.gz",
+      "kind": "targets",
+      "bytes": 19053,
+      "sha256": "faa82b58798ffad49ec3155792f3d80d76d7d019366be9d839306c1b3cc43fe4"
+    },
+    {
+      "path": "wikidata.json.gz",
+      "kind": "wikidata",
+      "bytes": 31686,
+      "sha256": "1ad0efbab0152e4ac3c58f7c2e99f4e7e43b8721573fa2edff72e34ab1e18540"
+    }
+  ],
+  "stats": {
+    "fullSpecialistRelations": 91664,
+    "generalSpecialistRecords": 1581,
+    "generalSpecialistRelations": 2421,
+    "generalTargets": 1809,
+    "specialistSelectionReasons": {
+      "common-single-word": 1997,
+      "same-wordnet-synset": 424
+    },
+    "wikidataSourceRows": 3813,
+    "wikidataAcceptedRows": 1627,
+    "wikidataRejected": {
+      "initials": 2154,
+      "short-length": 32
+    },
+    "wikidataDistinctForms": 1233
+  }
+}

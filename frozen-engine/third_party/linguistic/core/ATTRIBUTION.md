@@ -1,0 +1,2 @@
+# Compact search index
+Sources: RÊVER's original SCOWL-derived spelling inventory and role hints; ESDB and SPECIALIST Lexicon 2026. See original licenses and attribution files in this directory. This index projects only the spelling, candidate POS bit masks (three independent source masks), and fixed ESDB candidate-tier policy. It is a derived index, not a new claim of ownership or verified linguistic accuracy. Full source details remain independently queryable. No data from wordfreq, WordNet or CMUdict are mixed into this index.

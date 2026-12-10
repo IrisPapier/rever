@@ -1,0 +1,12 @@
+{
+  "build": "8dfa077bff833c204e5bd11f53469ffaff369704",
+  "api": "1.2",
+  "lexicalDataTree": "d5d7eeeb598707c4f62e46a74ba90b752049bfe2",
+  "modelProfile": "standard",
+  "modelRevision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "releaseProfile": "mlx-context-directed",
+  "strategy": "8dfa077bff833c204e5bd11f53469ffaff369704",
+  "modelRuntime": "mlx",
+  "modelId": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "modelSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f"
+}

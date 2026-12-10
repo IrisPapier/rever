@@ -1,0 +1,12 @@
+{
+  "build": "8dfa077bff833c204e5bd11f53469ffaff369704",
+  "api": "1.2",
+  "lexicalDataTree": "d5d7eeeb598707c4f62e46a74ba90b752049bfe2",
+  "modelProfile": "standard",
+  "modelRevision": "e6f794d44f9395d0184a966c27b5ae99ea356fcb",
+  "releaseProfile": "gguf-base",
+  "strategy": "8858b853616299603e5b822d5a582c80994f5ed1",
+  "modelRuntime": "llama.cpp",
+  "modelId": "ggml-org/Qwen3-4B-Instruct-2507-Q8_0-GGUF",
+  "modelSHA256": "ae916ede1c010a26955ee8ae2e908bf8815a3f135ec860439ab924701c69d5f1"
+}

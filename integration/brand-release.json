@@ -1,0 +1,162 @@
+{
+  "revision": "brand-identity-final-2026-12-08",
+  "approved": {
+    "names": {
+      "english": "Rêver",
+      "display": "RÊVER",
+      "zh-Hans": "格外",
+      "bilingual": "RÊVER · 格外"
+    },
+    "usage": {
+      "visual": "RÊVER",
+      "visualBilingual": "RÊVER · 格外",
+      "prose": "Rêver",
+      "internalIdentifier": "rever",
+      "accentedCapital": "Ê",
+      "appliesTo": [
+        "logos and home screens",
+        "window and launcher titles",
+        "installation and delivery materials",
+        "project and AI-use documents",
+        "posters and demo videos",
+        "repository README titles"
+      ],
+      "typography": "Keep the circumflex visible in all fonts. Use restrained letter spacing in the visual wordmark and retain the existing palette."
+    },
+    "core": {
+      "tagline": {
+        "en": "Freedom within Constraints",
+        "zh-Hans": "有界，亦自由",
+        "zh-Hant": "有界，亦自由"
+      },
+      "literaryUniverse": {
+        "en": "Literary Universe",
+        "zh-Hans": "文学星海",
+        "zh-Hant": "文學星海"
+      },
+      "homeIntroduction": {
+        "en": "Read world literature on Earth. Explore new ways to write among the stars.",
+        "zh-Hans": "地球珍藏已写下的世界，\n群星孕育待写下的文字。",
+        "zh-Hant": "地球珍藏已寫下的世界，\n群星孕育待寫下的文字。"
+      },
+      "exploreEarth": {
+        "en": "Explore Earth",
+        "zh-Hans": "寻访地球",
+        "zh-Hant": "尋訪地球"
+      },
+      "universe": {
+        "en": "Universe",
+        "zh-Hans": "星海",
+        "zh-Hant": "星海"
+      },
+      "myGalaxy": {
+        "en": "My Galaxy",
+        "zh-Hans": "我的星系",
+        "zh-Hant": "我的星系"
+      },
+      "creation": {
+        "en": "Every creation leaves a light.",
+        "zh-Hans": "每一次落笔，都有星辰诞生。",
+        "zh-Hant": "每一次落筆，都有星辰誕生。"
+      }
+    },
+    "destinations": {
+      "earth": {
+        "name": {
+          "en": "Earth",
+          "zh-Hans": "地球",
+          "zh-Hant": "地球"
+        },
+        "tagline": {
+          "en": "World literature",
+          "zh-Hans": "世界文学",
+          "zh-Hant": "世界文學"
+        }
+      },
+      "palindrome": {
+        "name": {
+          "en": "Palindrome",
+          "zh-Hans": "回文",
+          "zh-Hant": "迴文"
+        },
+        "tagline": {
+          "en": "Language in reflection",
+          "zh-Hans": "字有来路，亦有归途。",
+          "zh-Hant": "字有來路，亦有歸途。"
+        }
+      },
+      "poetry": {
+        "name": {
+          "en": "Poetry",
+          "zh-Hans": "诗歌",
+          "zh-Hant": "詩歌"
+        },
+        "tagline": {
+          "en": "Sound, line and image",
+          "zh-Hans": "言有尽，而意无穷。",
+          "zh-Hant": "言有盡，而意無窮。"
+        }
+      },
+      "acrostic": {
+        "name": {
+          "en": "Acrostic",
+          "zh-Hans": "藏头诗",
+          "zh-Hant": "藏頭詩"
+        },
+        "tagline": {
+          "en": "Messages in the margins",
+          "zh-Hans": "行首藏意，字间寄情。",
+          "zh-Hant": "行首藏意，字間寄情。"
+        }
+      },
+      "lipogram": {
+        "name": {
+          "en": "Lipogram",
+          "zh-Hans": "缺字文",
+          "zh-Hant": "缺字文"
+        },
+        "tagline": {
+          "en": "Writing through omission",
+          "zh-Hans": "一字不落笔，万般皆可言。",
+          "zh-Hant": "一字不落筆，萬般皆可言。"
+        }
+      },
+      "wordplay": {
+        "name": {
+          "en": "Wordplay",
+          "zh-Hans": "文字游戏",
+          "zh-Hant": "文字遊戲"
+        },
+        "tagline": {
+          "en": "Patterns and playful forms",
+          "zh-Hans": "字里行间，别有天地。",
+          "zh-Hant": "字裏行間，別有天地。"
+        }
+      },
+      "motto": {
+        "name": {
+          "en": "Mottos",
+          "zh-Hans": "格言与标语",
+          "zh-Hant": "格言與標語"
+        },
+        "tagline": {
+          "en": "A thought in a few words",
+          "zh-Hans": "一语见锋芒，寸言有千钧。",
+          "zh-Hant": "一語見鋒芒，寸言有千鈞。"
+        }
+      },
+      "personal": {
+        "name": {
+          "en": "My Galaxy",
+          "zh-Hans": "我的星系",
+          "zh-Hant": "我的星系"
+        },
+        "tagline": {
+          "en": "Every creation leaves a light.",
+          "zh-Hans": "每一次落笔，都有星辰诞生。",
+          "zh-Hant": "每一次落筆，都有星辰誕生。"
+        }
+      }
+    }
+  }
+}

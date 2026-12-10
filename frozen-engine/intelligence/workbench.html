@@ -1,0 +1,641 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only --><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RÊVER · Language workbench</title>
+<style>[hidden]{display:none!important}*{box-sizing:border-box}body{max-width:820px;margin:4vh auto;padding:0 22px 50px;background:#f9f8f1;color:#232c26;font:16px/1.55 system-ui}h1{font:normal 2.5rem Georgia;margin:0}.group{display:flex;gap:12px;flex-wrap:wrap}label{display:block;margin:.7em 0}textarea,input,select,button{font:inherit;padding:8px;border:1px solid #a7b4a7;border-radius:4px}textarea,input{width:100%}button{background:#264a36;color:white;cursor:pointer;padding:9px 22px}button:disabled{opacity:.65}li{padding:8px 0;white-space:pre-wrap}code,pre{font:13px/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}button.secondary{background:white;color:#264a36;padding:4px 12px}.candidate{display:flex;align-items:baseline;gap:14px}.candidate span{overflow-wrap:anywhere}button:focus-visible{outline:3px solid #307250}#editor-actions{margin:-.25rem 0 .6rem}#instruction{margin:.3em 0;color:#48574e}#instruction:empty{display:none}</style>
+<h1>RÊVER</h1><p>Language workbench · Freedom within Constraints</p>
+<details id="connection"><summary>Local service and models</summary>
+<p id="health" role="status">Checking service…</p><button id="health-check" type="button" class="secondary">Check connection</button>
+<small>Cold models load on demand. Checking the connection sends no draft text.</small></details>
+<div class="group"><label>Studio <select id="kind"></select></label><label>Candidate method <select id="mode"><option value="auto">Choose by task</option><option value="context">Contextual insertion · local model</option><option value="hybrid">Local model + verified search</option><option value="guided">Local context + word prediction</option><option value="masked">Contextual word prediction · local CPU</option><option value="span">Phrase infill · experimental CPU</option><option value="infill">Recover exact sentence insertions</option><option value="focused">Propose from both sides of the gap</option><option value="baseline">Deterministic baseline</option><option value="rerank">Rerank existing candidates</option><option value="contrast">Contrast with the gap sentence</option></select></label></div>
+<label>Draft or creative brief<textarea id="draft" rows="4"></textarea></label><div id="editor-actions"><button class="secondary" id="gap">Insert ◇ at cursor</button> <button class="secondary" id="undo" hidden>Undo insert</button><p id="instruction"></p></div><section id="mirror-tools" hidden>
+<div class="group"><button class="secondary" id="surround">Keep center · add gaps</button><button class="secondary" id="between">Keep ends · add center gap</button><button class="secondary" id="reflect">Preview mirror letters</button></div>
+<p id="reflection" hidden></p>
+<details hidden id="branches"><summary>Saved mirror branches · this tab only</summary><p>Up to eight branches. Restore a draft and its original constraints, or choose a complete version that passed those constraints.</p><div id="branch-list"></div></details>
+<label>Explore <select id="mirror-mode"><option value="">Choose by draft</option><option value="form">Form only</option><option value="sentence">Phrase or sentence</option><option value="poetry">Poetic reading</option></select></label>
+<small>For two gaps around a fixed center, pick a reading above to also search for paired words on either side. Form only skips language ranking.</small>
+<label>Preferred words (optional)<input id="preferred" placeholder="Separate by commas. Put mandatory words in requiredWords."></label>
+</section><label id="placement-control" hidden>Where will the whole slogan appear?
+<select id="placement"><option value="standalone">Standalone poster · no image</option><option value="onsite">On-site sign · object visible</option><option value="brand">Brand line · with logo</option></select>
+<small>For whole slogans. Add the audience or tone in Creative direction. Explicit word limits still apply.</small></label><label id="prose-control" hidden>Without a direction<select id="prose"><option value="original">Original creative suggestions</option><option value="sentence">Keep sentence structure · preview</option></select></label><label id="phrase-options" hidden>Phrase lookup without a gap<select id="lookup"><option value="auto">Automatic</option><option value="description">Describe a meaning</option><option value="index">Search phrase wording</option></select></label><label id="meaning-control" hidden>Meaning to look for (optional)<input id="meaning" placeholder="Describe the word or phrase"></label><label id="brief-control" hidden>Creative direction (optional)<input id="brief" maxlength="640"></label><label id="rules-control">Document constraints (JSON)<input id="rules"></label><label id="filters-control">Word filters (JSON)<input id="filters"></label>
+<div id="browse" hidden><div class="group">
+<label>Sort <select id="sort"><option value="frequency">Frequency</option><option value="alphabetical">A–Z</option></select></label>
+<label>Include <select id="scope"><option value="ordinary">Lowercase, no possessives</option><option value="all">All spellings, including names</option></select></label>
+<label>Per page <select id="size"><option>20</option><option>50</option><option>100</option></select></label>
+</div><small>Leave Meaning empty to browse all filter matches. Frequency is for the spelling across all senses. PROPN uses explicit name records and includes capitals.</small></div>
+<button id="run">Run</button> <button class="secondary" type="button" id="cancel-run" hidden>Cancel</button> <button class="secondary" id="check-form" type="button" hidden>Check draft form</button> <button id="explore" class="secondary" hidden>Explore more</button> <span id="state" role="status"></span><div id="form-proof"></div><div id="pagination" hidden><button id="back" class="secondary">Previous</button> <span id="range"></span> <button id="next" class="secondary">Next</button></div><ol id="results"></ol><details><summary>Evidence and candidate trace</summary><pre id="raw"></pre></details>
+<script>
+const examples={
+best:['The bakery had just taken the rolls out of the oven. They were still ◇.',{},{}],
+words:['',{}, {prefix:'ra',pos:'ADJ'}],
+slogan:['Invite neighbors to repair bicycles together.',{maxWords:6,requiredWords:['ride']},{}],
+poetry:['Write two short lines about a lighthouse keeper waiting for sunrise.',{lineCount:2},{}],
+acrostic:['An evening walk beside the ocean.',{acrostic:'SEA',maxWords:30},{}],
+palindrome:['A mirror piece with live and level.',{palindrome:true,requiredWords:['live']},{}],
+creative:['It is so ◇ in summer.',{},{}],phrase:['look',{},{}],
+interpret:['The musician waited beside the bank for the ferry.',{},{}],checker:['She are ready. Tomorrow they will ◇.',{},{}],writing:['Beyond the pier, ◇.',{},{}],
+verify:['Never odd or even.',{palindrome:true},{}],dictionary:['our',{},{}]};
+const $=s=>document.getElementById(s);
+for(const name of Object.keys(examples))$('kind').add(new Option(name,name));
+const requestedStudio=new URLSearchParams(location.search).get('studio');
+if(Object.hasOwn(examples,requestedStudio))$('kind').value=requestedStudio;
+function explainFailure(e){
+ if(e.name==='TimeoutError')return 'The local request timed out. Check the connection and retry once the service is ready. Your draft is unchanged.';
+ return e instanceof TypeError&&/fetch|network|load failed/i.test(e.message)?
+   'No response from '+location.host+'. Keep this draft open, restart the matching RÊVER launcher and try again.':e.message;
+}
+async function health(){
+ const btn=$('health-check');
+ btn.disabled=true;
+ try{
+   const res=await fetch('/v1/capabilities',{signal:AbortSignal.timeout(6000)});
+   const c=await res.json();
+   if(!res.ok||!c.routes?.includes('recommend'))throw Error('This address is not a compatible RÊVER service.');
+   $('health').textContent=[location.host,'Build '+c.build.slice(0,12),c.service?.recommendationBusy?'Busy · finish the current request first':'Listening',
+     ...['model','meaning','masked','spanModel','relation'].map(k=>c[k]?.id&&c[k].id.split('/').pop()+' · '+c[k].status)].filter(Boolean).join(' / ');
+ }catch(e){$('health').textContent=explainFailure(e);$('connection').open=true}
+ finally{btn.disabled=false}
+}
+$('health-check').onclick=health;
+health();
+const draftBox=$('draft');
+let revision=0,undo=null,selectionTarget=null;
+function clearResults(){
+ revision++;selectionTarget=null;$('explore').hidden=true;$('explore').onclick=null;$('pagination').hidden=true;$('results').start=1;$('reflection').hidden=true;
+ $('results').replaceChildren();$('form-proof').replaceChildren();$('raw').textContent='';$('state').textContent='';
+}
+function clearUndo(){undo=null;$('undo').hidden=true}
+function warmBest(){
+ if($('kind').value==='best')fetch('/v1/prepare-best',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:$('mode').value!=='baseline',method:$('mode').value})}).catch(()=>{});
+}
+// Keep drafts only for the lifetime of this tab. Switching tools cannot
+// discard an adopted edit, its undo target, or a half-written constraint.
+const drafts=new Map();
+let previousStudio=null;
+function choose(){
+ if(previousStudio){
+   drafts.set(previousStudio,{text:draftBox.value,start:draftBox.selectionStart,end:draftBox.selectionEnd,
+     prose:$('prose').value,lookup:$('lookup').value,profile:$('mirror-mode').value,preferred:$('preferred').value,rules:$('rules').value,filters:$('filters').value,meaning:$('meaning').value,brief:$('brief').value,mode:$('mode').value,undo});
+ }
+ clearResults();clearUndo();
+ const kind=$('kind').value;
+ previousStudio=kind;
+ const saved=drafts.get(kind);
+ const [draft,c,w]=examples[kind];
+ $('mode').value=saved?.mode??(kind==='best'?'guided':['creative','phrase','palindrome'].includes(kind)?'auto':'hybrid');
+
+ $('brief').value=saved?.brief??'';
+ $('mirror-tools').hidden=kind!=='palindrome';
+ $('placement-control').hidden=kind!=='slogan';
+ $('browse').hidden=kind!=='words'||!!saved?.meaning?.trim();
+ $('mirror-mode').value=saved?.profile??'';
+ $('preferred').value=saved?.preferred??'';
+ $('rules-control').hidden=['interpret','dictionary'].includes(kind);
+ $('filters-control').hidden=!['best','words','verify'].includes(kind);
+ for(const o of $('mode').options)o.disabled=o.value==='auto'?!['phrase','creative','palindrome'].includes(kind):(['span','context'].includes(o.value)&&!['creative','phrase'].includes(kind))||(!['best','phrase','creative'].includes(kind)&&!['hybrid','baseline'].includes(o.value))||(['focused','infill','masked','guided'].includes(o.value)&&kind!=='best');
+ if($('mode').selectedOptions[0]?.disabled)$('mode').value='hybrid';
+ $('undo').textContent=['checker','writing'].includes(kind)?'Undo edit':'Undo insert';
+ $('mode').disabled=['dictionary','checker','writing','verify','interpret'].includes(kind);
+ $('editor-actions').hidden=!['checker','writing','best','creative','phrase','palindrome','acrostic','poetry','slogan'].includes(kind);
+ $('gap').hidden=!['best','creative','phrase','palindrome','poetry','slogan','acrostic'].includes(kind);
+ $('check-form').hidden=!['poetry','palindrome','acrostic','slogan'].includes(kind);
+ $('prose').value=saved?.prose??'original';
+ $('phrase-options').hidden=kind!=='phrase';$('lookup').value=saved?.lookup??'auto';
+ $('meaning-control').hidden=!['words','phrase'].includes(kind);$('meaning').value=saved?.meaning??'';
+ $('instruction').textContent=kind==='best'?'Place the cursor where you want a word, insert ◇, or select a word to replace.':kind==='palindrome'?'Enter a brief or put up to six ◇ marks between words. All gaps are solved together. Text outside the gaps stays fixed.':kind==='creative'||kind==='phrase'?'Insert ◇ or select up to 16 words to replace.':'';
+ if(kind==='phrase')$('instruction').textContent='Describe a meaning, search for exact wording, insert ◇ or select up to 16 words. Automatic treats a single word as wording. With a gap or selection, Meaning describes the missing phrase and Direction sets its style. Without either, Meaning starts a separate lookup.';
+ $('run').textContent=kind==='best'?'Find words':'Run';
+ if(['slogan','acrostic','poetry'].includes(kind))$('instruction').textContent='Insert ◇ or select up to 16 words to keep the surrounding text. With no gap or selection, the draft is a brief for new options.';
+ draftBox.value=saved?.text??draft;
+ $('rules').value=saved?.rules??JSON.stringify(c);
+ $('filters').value=saved?.filters??JSON.stringify(w);
+ if(saved){
+   draftBox.setSelectionRange(saved.start,saved.end);
+   undo=saved.undo;$('undo').hidden=!undo;
+ }else if(kind==='interpret'){
+   const start=draft.indexOf('bank');draftBox.setSelectionRange(start,start+4);
+   $('state').textContent='Select a word in the draft to compare its dictionary senses.';
+ }
+ refreshBrief();warmBest();
+}
+function withGap(text,start,end){
+ const left=text.slice(0,start),right=text.slice(end);
+ const before=/[◇\p{L}\p{M}\p{N}'’-]$/u.test(left)?' ':'';
+ const after=/^[◇\p{L}\p{M}\p{N}'’-]/u.test(right)?' ':'';
+ return {text:left+before+'◇'+after+right,at:left.length+before.length};
+}
+const branches=[];
+function pinBranch(row,chosen,text,ticket){
+ if(ticket!==revision||draftBox.value!==text||$('kind').value!=='palindrome')return;
+ let after=text;
+ for(let i=row.edits.length-1;i>=0;i--){
+   const e=row.edits[i],[a,b]=e.span;
+   if(text.slice(a,b)!=='◇')return;
+   if(chosen.has(i))after=after.slice(0,a)+e.insertText+after.slice(b);
+ }
+ if(!chosen.size||!after.includes('◇'))return;
+ const rules=$('rules').value;
+ const key=JSON.stringify([after,rules,row.completed]);
+ const prior=branches.findIndex(x=>x.key===key);
+ if(prior>=0)branches.splice(prior,1);
+ branches.unshift({after,rules,key,completed:row.completed});
+ branches.splice(8);
+ const box=$('branch-list');
+ box.replaceChildren();$('branches').hidden=false;
+ for(const branch of branches){
+   const item=document.createElement('p');
+   const sample=document.createElement('span');sample.textContent=branch.after+' ';
+   item.append(sample);
+   for(const [label,value] of [['Restore branch',branch.after],['Use verified completion',branch.completed]]){
+     const btn=document.createElement('button');
+     btn.type='button';btn.className='secondary';btn.textContent=label;btn.title=value;
+     btn.onclick=()=>{
+       const oldRules=$('rules').value;
+       setLayout(value,value.includes('◇')?value.indexOf('◇'):value.length);
+       undo.rules=oldRules;$('rules').value=branch.rules;
+       $('state').textContent=value===branch.after?'Restored an unfinished branch. Run to continue.':'Restored the verified completion and its original constraints.';
+     };
+     item.append(btn);
+   }
+   box.append(item);
+ }
+ setLayout(after,after.indexOf('◇'));
+ $('state').textContent='Pinned '+chosen.size+' gap(s). The draft is still unfinished. A verified completion is saved above.';
+}
+function setLayout(after,offset){
+ const before=draftBox.value,start=draftBox.selectionStart,end=draftBox.selectionEnd;
+ if((after.match(/◇/g)||[]).length>6){$('state').textContent='Use up to six gaps.';return}
+ clearResults();undo={before,start,end,after};$('undo').hidden=false;
+ draftBox.value=after;draftBox.focus();draftBox.setSelectionRange(offset,offset);
+}
+$('surround').onclick=()=>{const t=draftBox.value;setLayout(t?'◇ '+t+' ◇':'◇ ◇',1)};
+$('between').onclick=()=>{
+ const t=draftBox.value;
+ const at=[...t.matchAll(/\s+/gu)].map(m=>m.index).sort((a,b)=>Math.abs(a-t.length/2)-Math.abs(b-t.length/2))[0];
+ if(at===undefined){$('state').textContent='Separate the two fixed ends with a space first.';return}
+ const g=withGap(t,at,at);setLayout(g.text,g.at+1);
+};
+$('reflect').onclick=()=>{
+ const text=draftBox.value;
+ const key=t=>t.replace(/[^a-z]/gi,'').toLowerCase();
+ const left=key(text.split('◇')[0]),right=text.includes('◇')?[...key(text.split('◇').at(-1))].reverse().join(''):'';
+ let i=0;while(i<Math.min(left.length,right.length)&&left[i]===right[i])i++;
+ const pending=left.length>=right.length?[...left.slice(i)].reverse().join(''):right.slice(i);
+ const box=$('reflection');box.hidden=false;
+ box.textContent=i<Math.min(left.length,right.length)?'Fixed ends conflict at letter pair '+(i+1)+'.':
+   pending?'One possible '+(left.length>=right.length?'right':'left')+' mirror sequence · '+pending+' · letters only, unchecked as words.':'Fixed outer letters match. Interior gaps still need checking.';
+};
+$('gap').onclick=()=>{
+ const t=draftBox.value;
+ if($('kind').value==='palindrome'){
+   const g=withGap(t,draftBox.selectionStart,draftBox.selectionEnd);setLayout(g.text,g.at+1);return;
+ }
+ let at=t.indexOf('◇');
+ if(at<0){
+   const g=withGap(t,draftBox.selectionStart,draftBox.selectionEnd);
+   draftBox.value=g.text;at=g.at;clearUndo();clearResults();
+ }
+ draftBox.focus();draftBox.setSelectionRange(at,at+1);
+};
+$('undo').onclick=()=>{
+ if(!undo||draftBox.value!==undo.after)return;
+ const {before,start,end,rules}=undo;clearResults();clearUndo();
+ if(rules!==undefined)$('rules').value=rules;
+ draftBox.value=before;draftBox.focus();draftBox.setSelectionRange(start,end);
+ $('state').textContent='Edit undone.';
+};
+draftBox.addEventListener('input',()=>{clearResults();clearUndo()});
+for(const el of [$('rules'),$('filters'),$('meaning'),$('brief'),$('preferred'),$('mirror-mode')])el.addEventListener('input',clearResults);
+function selectionMoved(){
+ if(selectionTarget&&document.activeElement===draftBox&&
+    (draftBox.selectionStart!==selectionTarget.start||draftBox.selectionEnd!==selectionTarget.end))clearResults();
+}
+for(const event of ['click','keyup','select','selectionchange'])draftBox.addEventListener(event,selectionMoved);
+function refreshBrief(){
+ const kind=$('kind').value,mode=$('mode').value;
+ $('prose-control').hidden=kind!=='creative'||!['auto','context'].includes(mode)||!!$('brief').value.trim();
+ $('brief-control').hidden=!(['slogan','acrostic','poetry'].includes(kind)||
+   (kind==='best'&&mode==='guided')||(['creative','phrase'].includes(kind)&&['auto','context'].includes(mode))||(kind==='phrase'&&mode==='hybrid'));
+}
+$('meaning').addEventListener('input',()=>{$('browse').hidden=$('kind').value!=='words'||!!$('meaning').value.trim()});
+$('brief').addEventListener('input',refreshBrief);
+for(const control of ['scope','size','sort','lookup','prose','placement'])$(control).onchange=clearResults;
+$('mode').onchange=()=>{clearResults();refreshBrief();warmBest()};
+$('kind').onchange=choose;choose();
+function showRows(rows,apply,continued=false){
+ const list=document.createDocumentFragment();
+ const structural=document.createElement('ol');
+ const related=document.createElement('ol');
+ for(const row of rows){
+   const li=document.createElement('li');li.dataset.id=row.id;
+   const line=document.createElement('div');line.className='candidate';
+   const word=document.createElement('span');word.textContent=row.value;line.append(word);
+   if(apply&&typeof row.completed==='string'){
+     const btn=document.createElement('button');btn.className='secondary';btn.type='button';btn.textContent=['poetry','acrostic','slogan','palindrome'].includes($('kind').value)&&!draftBox.value.includes('◇')&&draftBox.selectionStart===draftBox.selectionEnd?'Use as draft':'Insert';
+     btn.setAttribute('aria-label','Insert '+row.value);btn.onclick=()=>apply(row);line.append(btn);
+   }
+   li.append(line);
+   if(row.edits?.length>1&&apply&&row.proof?.state==='pass'){
+     const details=document.createElement('details'),summary=document.createElement('summary');
+     summary.textContent='Keep some gaps open';details.append(summary);
+     const chosen=new Set(),text=draftBox.value,ticket=revision;
+     const pin=document.createElement('button');pin.type='button';pin.className='secondary';pin.disabled=true;
+     pin.textContent='Pin selected and save branch';
+     for(const [i,edit] of row.edits.entries()){
+       const label=document.createElement('label'),box=document.createElement('input');
+       box.type='checkbox';box.style.width='auto';
+       box.onchange=()=>{if(box.checked)chosen.add(i);else chosen.delete(i);pin.disabled=!chosen.size||chosen.size===row.edits.length};
+       label.append(box,' Gap '+(i+1)+' · '+edit.insertText);details.append(label);
+     }
+     pin.onclick=()=>pinBranch(row,chosen,text,ticket);
+     details.append(pin);li.append(details);
+   }
+   if($('kind').value==='words'){
+     const e=row.wordEntry;
+     if(e){
+       const meta=document.createElement('small');
+       meta.textContent=[e.pos.join('/'),e.zipf===null?'frequency unavailable':'Zipf '+e.zipf,
+         ...new Set(e.evidence.map(x=>x.source)),e.explicitName?'name':'',e.abbreviation?'abbreviation':'',e.possessiveSpelling?'possessive spelling':''].filter(Boolean).join(' · ');
+       li.append(meta);
+     }
+     const lookup=document.createElement('button');lookup.className='secondary';lookup.textContent='Dictionary';
+     lookup.onclick=()=>lookupInline(row.value,li,lookup);line.append(lookup);
+   }
+   if(row.mirrorEvidence?.pattern||row.mirrorEvidence?.reading){
+     const mark=document.createElement('small');
+     mark.textContent=[row.mirrorEvidence.reading==='suggestion'?'Suggested reading':row.mirrorEvidence.reading==='form only'?'Form only':'Draft · check meaning',row.mirrorEvidence.pattern].filter(Boolean).join(' · ');
+     li.append(mark);
+   }
+   if(row.mirrorEvidence?.boundary?.parallel){
+     const mark=document.createElement('small');mark.textContent='Repeated opening in both halves';li.append(mark);
+   }
+   if(row.edits||row.mirrorEvidence?.preferred?.length||row.mirrorEvidence?.briefMatches?.length){
+     const info=document.createElement('small');
+     info.textContent=[row.edits?.map(e=>e.insertText).join(' / '),...(row.mirrorEvidence?.preferred??[]).map(w=>'Preferred · '+w),...(row.mirrorEvidence?.briefMatches??[]).map(w=>'Brief · '+w)].filter(Boolean).join(' · ');
+     li.append(info);
+   }
+   if(row.fitEvidence?.disputed){
+     const note=document.createElement('small');note.textContent='Mixed evidence · check the meaning in this sentence';li.append(note);
+   }
+   if(row.fitEvidence?.meaningMargin!=null&&row.fitEvidence.meaningMargin<=0){
+     const mark=document.createElement('small');mark.textContent='Check for a change in meaning';li.append(mark);
+   }
+   if(row.expressionEvidence||row.source==='generated-expression'){
+     const note=document.createElement('small');
+     note.textContent=row.sense?'WordNet entry':row.source==='generated-expression'?'Generated suggestion · no dictionary claim':'Core spelling · proposed by model';
+     li.append(note);
+   }
+   if(row.copyEvidence){
+     const notes=[];
+     const placement=row.copyEvidence.poster?.placement;
+     if(placement)notes.push(({standalone:'Standalone poster',onsite:'On-site sign',brand:'Brand line'})[placement]);
+     if(row.copyEvidence.review?.includes('weak subject evidence'))notes.push('May need more context');
+     if(row.copyEvidence.poster?.clarity<0)notes.push('Check whether this works in context');
+     const style=row.copyEvidence.form;
+     if(style){
+       const detail=document.createElement('small');
+       detail.textContent=[style.wordCount+(style.wordCount===1?' word':' words'),style.segmentLengths.length>1?'Phrases · '+style.segmentLengths.join(' + '):'',style.repeatedOpening?'Repeated opening':'',style.repeatedInitial?'Repeated initial':''].filter(Boolean).join(' · ');
+       li.append(detail);
+     }
+     if(row.copyEvidence.claims?.length)notes.push('Check this claim: '+row.copyEvidence.claims.join(', '));
+     if(row.copyEvidence.review?.includes('open-ending'))notes.push('Review the ending');
+     if(row.copyEvidence.review?.includes('forced-decoding'))notes.push('Check constrained wording');
+     if(row.copyEvidence.review?.includes('isolated-word'))notes.push('Single-word final beat');
+     if(row.copyEvidence.wordsWithoutCoreEntry.length)notes.push('Check spelling: '+row.copyEvidence.wordsWithoutCoreEntry.join(', '));
+     if(notes.length){const note=document.createElement('small');note.textContent=notes.join(' · ');li.append(note)}
+   }
+   if(row.sense){const d=document.createElement('small');d.textContent=row.sense.pos+' · '+row.sense.definition;li.append(d)}
+   if(row.expressionEvidence?.match&&row.expressionEvidence.match!=='proposed match')related.append(li);
+   else if(row.mirrorEvidence?.reading==='structural draft')structural.append(li);
+   else list.append(li);
+ }
+ if(related.childElementCount){
+   const li=document.createElement('li'),details=document.createElement('details'),head=document.createElement('summary');
+   li.style.listStyle='none';
+   head.textContent='Related words or alternate forms ('+related.childElementCount+')';
+   if(!list.childElementCount)li.append('No close match was identified. Try changing the description or filters.');
+   details.append(head,related);li.append(details);list.append(li);
+ }
+ if(structural.childElementCount){
+   const item=document.createElement('li');
+   item.style.listStyle='none';
+   const details=document.createElement('details'),summary=document.createElement('summary');
+   summary.textContent='Explore '+structural.childElementCount+' form-only drafts';
+   const note=document.createElement('p');
+   note.textContent='The letters mirror exactly. These drafts may contain abbreviations or incomplete phrases.';
+   details.open=continued||!list.childElementCount||Boolean(rows[0]?.mirrorEvidence);
+   if(!list.childElementCount)item.append('New verified forms. Review their meaning before use.');
+   details.append(summary,note,structural);item.append(details);list.append(item);
+ }
+ $('results').replaceChildren(list);
+}
+function appendResult(label,detail){
+  const item=document.createElement('li');
+  const title=document.createElement('strong');title.textContent=label;
+  item.append(title,document.createTextNode(detail?' · '+detail:''));
+  $('results').append(item);
+}
+async function lookupInline(text,li,btn){
+ const existing=li.querySelector('details');
+ if(existing){existing.open=!existing.open;return}
+ const ticket=revision;btn.disabled=true;
+ try{
+   const resp=await fetch('/v1/dictionary',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+   const r=await resp.json();
+   if(ticket!==revision)return;
+   if(!resp.ok)throw Error(r.message||'Dictionary unavailable');
+   const panel=document.createElement('details'),head=document.createElement('summary');
+   head.textContent=r.key+' · '+r.coverage;panel.append(head);
+   for(const sense of r.senses.slice(0,5)){
+     const p=document.createElement('p');p.textContent=sense.pos.join('/')+' · '+sense.definition.join(' / ');panel.append(p);
+   }
+   if(!r.senses.length)panel.append('No definition available. ');
+   const all=document.createElement('button');all.textContent='Open full entry';all.className='secondary';
+   all.onclick=()=>{$('kind').value='dictionary';choose();draftBox.value=r.key;$('run').click()};
+   panel.append(all);panel.open=true;li.append(panel);
+ }catch(e){if(ticket===revision)$('state').textContent=e.message}finally{btn.disabled=false}
+}
+function showDictionary(r){
+  if(r.match&&r.match!=='exact')appendResult(r.key,r.match==='normalized'?'No exact spelling match. Showing a normalized entry.':r.suggestions?.length?'No exact entry in the loaded dictionaries. Try a nearby spelling below.':'No entry matches this spelling exactly. No nearby spelling was found in the loaded dictionaries.');
+  if(!r.senses?.length&&r.coverage!=='unlisted')appendResult('Definition','No definition available from the loaded sources.');
+  for(const item of r.suggestions??[]){
+    const li=document.createElement('li'),b=document.createElement('button');b.className='secondary';b.textContent=item.value;
+    b.onclick=()=>{draftBox.value=item.value;clearResults();$('run').click()};
+    li.append(b,' · '+item.reason+' · '+(item.sense?.definition.join(' / ')||item.pos.join('/')||'no definition'));$('results').append(li);
+  }
+  if(r.coverage==='unlisted')return;
+  if(r.phonetics?.length)appendResult('Pronunciation',r.phonetics.join(' / '));
+  for(const reading of r.grammar??[]){
+    const whose=reading.role?.startsWith('possessive')?'Possessor':'Referent';
+    const person=({1:'first person',2:'second person',3:'third person'})[reading.person]??'person unspecified';
+    const detail=[whose,person,reading.number??'number unspecified',reading.source].join(' · ');
+    appendResult(reading.role??reading.category,detail);
+  }
+  const permitted=new Set();
+  for(const row of r.lexicalMorphology?.readings??[]){
+    if(row.observation?.surface!==r.key)continue;
+    for(const pair of row.features?.permittedAgreement??[])permitted.add(pair.person+' '+pair.number);
+  }
+  if(permitted.size)appendResult('Allowed agreement',Array.from(permitted).join(', ')+'. The subject depends on the sentence.');
+  for(const use of r.usage??[])appendResult(use.pos,use.description?.[0]);
+  for(const sense of r.senses??[])appendResult(sense.pos.join('/'),sense.definition.join(' / ')+(sense.viaLemma?' · from '+sense.viaLemma:''));
+  for(const row of r.readings??[])appendResult(row.pos,[row.lemma,row.sources.join(' / ')].join(' · '));
+}
+function showFinding(issue,text,constraints,ticket){
+ const item=document.createElement('li'),[start,end]=issue.span;
+ const focus=document.createElement('strong');
+ focus.textContent=text.slice(start,end);
+ const note=issue.message||issue.interpretation||issue.id;
+ item.append(focus,document.createTextNode(' · '+note+' '));
+ const locate=document.createElement('button');
+ locate.className='secondary';locate.textContent='Locate';
+ locate.onclick=()=>{draftBox.focus();draftBox.setSelectionRange(start,end)};
+ item.append(locate);
+ if(issue.alternatives?.length){
+   const panel=document.createElement('details');
+   const title=document.createElement('summary');
+   title.textContent='Review alternatives';
+   panel.append(title);
+   const preview=document.createElement('div');
+   let attempt=0;
+   for(const {value,sources} of issue.alternatives){
+     const choose=document.createElement('button');
+     choose.className='secondary';choose.textContent=value||'Delete';
+     choose.title=sources.join(', ');
+     choose.onclick=async()=>{
+       const step=++attempt;
+       const after=text.slice(0,start)+value+text.slice(end);
+       preview.textContent='Checking draft constraints…';
+       try{
+         const response=await fetch('/v1/verify',{method:'POST',headers:{'Content-Type':'application/json'},
+           body:JSON.stringify({text:after,constraints})});
+         const proof=await response.json();
+         if(step!==attempt||ticket!==revision||draftBox.value!==text)return;
+         if(!response.ok)throw Error(proof.message);
+         const sample=document.createElement('p');
+         sample.textContent=after;
+         const status=document.createElement('small');
+         const detail=proof.document.checks.filter(c=>c.state==='fail').map(c=>c.rule).join(', ');
+         status.textContent=sources.join(', ')+' · Form '+proof.state+(detail?' · '+detail:'');
+         preview.replaceChildren(sample,status);
+         const use=document.createElement('button');
+         use.textContent='Apply edit';
+         use.onclick=()=>{
+           if(ticket!==revision||draftBox.value!==text)return;
+           clearResults();undo={before:text,after,start,end};draftBox.value=after;
+           draftBox.focus();draftBox.setSelectionRange(start,start+value.length);
+           $('undo').hidden=false;showProof(proof.document);$('state').textContent='Edit applied · Form '+proof.state;
+         };
+         preview.append(document.createTextNode(' '),use);
+       }catch(e){if(step===attempt)preview.textContent=e.message}
+     };
+     panel.append(choose,document.createTextNode(' '));
+   }
+   panel.append(preview);item.append(panel);
+ }
+ $('results').append(item);
+}
+function showProof(proof){
+ const container=$('form-proof');container.replaceChildren();
+ for(const check of proof?.checks??[]){
+   const p=document.createElement('p');
+   let detail='';
+   if(check.rule==='syllablesPerLine')detail=check.observed.lines.map((line,i)=>{
+     const head='Line '+(i+1)+' · target '+line.target+' syllables · '+(line.state==='pending'?'fixed words ':'actual ')+(line.actual?.join(' or ')??'unknown')+' · ';
+     if(line.unknown.length)return head+'missing pronunciation for '+line.unknown.join(', ');
+     if(line.state==='pending')return head+(line.remaining.length?line.remaining.join(' or ')+' left':'fixed words exceed the target');
+     return head+(line.fits?'fits':'mismatch');
+   }).join(' / ');
+   else if(check.rule==='rhymeScheme'){
+     const joint=Object.hasOwn(check.observed,'rhymeOnlyFits');
+     const rhyme=check.observed.rhymeOnlyFits;
+     detail=(joint?'Rhyme alone '+(rhyme==null?'unresolved':rhyme?'fits':'mismatch')+' · with meter '+check.state+' · ':'')+
+       (check.observed.lines??[]).map(x=>x.letter+' · '+(x.state==='pending'?'open line':x.word+' ('+((x.rawKeys??x.keys).join(' or ')||'unknown')+')')).join(' / ');
+   }
+   else if(check.rule==='acrostic')detail=check.lines.map(x=>
+     (x.line+1)+' · '+x.expected+' '+(x.state==='pending'?'open':x.state==='pass'?'fits':'mismatch')).join(' / ');
+   if(check.observed?.declared)detail+=' · Your pronunciation: '+Object.entries(check.observed.declared).map(([w,p])=>w+' / '+p).join(', ');
+   if(check.observed?.missing?.length)detail='Missing '+check.observed.missing.join(', ');
+   if(check.observed?.found?.length)detail='Found '+check.observed.found.join(', ');
+   if(typeof check.observed==='number')detail=check.observed+' observed · target '+check.expected;
+   p.textContent=[check.rule,check.state,detail].filter(Boolean).join(' · ');
+   const spans=check.locations?.spans;
+   if(spans?.length){
+     const locate=document.createElement('button');
+     locate.type='button';locate.className='secondary';
+     let at=0;
+     locate.textContent=spans.length===1?'Locate':'Locate 1 of '+spans.length;
+     locate.onclick=()=>{
+       const [a,b]=spans[at];
+       draftBox.focus();draftBox.setSelectionRange(a,b);
+       at=(at+1)%spans.length;
+       if(spans.length>1)locate.textContent='Locate '+(at+1)+' of '+spans.length;
+     };
+     p.append(' ',locate);
+   }
+   container.append(p);
+ }
+}
+$('check-form').onclick=async()=>{
+ clearResults();const ticket=revision;
+ try{
+   const body=JSON.stringify({studio:$('kind').value,text:draftBox.value,constraints:JSON.parse($('rules').value)});
+   const resp=await fetch('/v1/verify',{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(20000)});
+   const r=await resp.json();if(ticket!==revision)return;
+   $('state').textContent=r.message??r.state;showProof(r.document);
+   if(r.feasibility?.state==='conflict'&&draftBox.value.includes('◇')){
+     const note=document.createElement('p');
+     note.textContent='No completion with these fixed parts · '+r.feasibility.conflicts.map(c=>c.reason).join(' · ');
+     $('form-proof').prepend(note);
+   }
+   $('raw').textContent=JSON.stringify(r,null,2);
+ }catch(e){if(ticket===revision)$('state').textContent=explainFailure(e)}
+};
+async function readResults(resp,onPreview){
+ if(!resp.headers.get('content-type')?.includes('application/x-ndjson'))return resp.json();
+ let rest='',final;
+ const reader=resp.body.pipeThrough(new TextDecoderStream()).getReader();
+ for(;;){
+   const {value,done}=await reader.read();if(done)break;
+   const lines=(rest+value).split('\n');rest=lines.pop();
+   for(const line of lines){
+     const item=JSON.parse(line);
+     if(item.type==='preview')onPreview(item);
+     else if(item.type==='final')final=item;
+     else if(item.type==='error')throw Error(item.message);
+   }
+ }
+ if(!final)throw Error('Connection ended before the final ranking.');
+ return final;
+}
+let activeRequest=null;
+$('cancel-run').onclick=()=>activeRequest?.abort();
+$('run').onclick=()=>runRequest(0);
+async function runRequest(offset,explore,previous=[]){
+ if(activeRequest)return;
+ const controller=new AbortController();activeRequest=controller;$('cancel-run').hidden=false;
+ clearResults();const ticket=revision,started=performance.now();
+ $('run').disabled=true;$('state').textContent='Finding candidates…';
+ try{
+ const kind=$('kind').value,text=draftBox.value,constraints=JSON.parse($('rules').value),filters=JSON.parse($('filters').value);
+ const start=draftBox.selectionStart,end=draftBox.selectionEnd;
+ let route='recommend',q={studio:kind,text,constraints,filters,mode:$('mode').value,trace:true};
+ if(q.mode==='auto')delete q.mode;
+ if(explore)q.explore=explore;
+ if(kind==='palindrome'){
+   if($('mirror-mode').value)q.mirrorMode=$('mirror-mode').value;
+   if($('preferred').value.trim())q.preferredWords=$('preferred').value.trim().split(/[,\s]+/).filter(Boolean);
+ }
+ if(['words','phrase'].includes(kind)&&$('meaning').value.trim())q.meaning=$('meaning').value.trim();
+ if(kind==='words'&&!q.meaning)q.browse={sort:$('sort').value,scope:filters?.pos==='PROPN'?'all':$('scope').value,size:Number($('size').value),offset};
+ if((!q.meaning||kind==='phrase')&&['best','creative','phrase','poetry','slogan','acrostic','palindrome'].includes(kind)&&!text.includes('◇')){
+   if(end>start)q.selection={start,end};
+   else if(kind==='best')q.text=withGap(text,start,end).text;
+ }
+ const slotCue=kind==='phrase'&&q.meaning&&(q.selection||text.includes('◇'));
+ if((!q.meaning||slotCue)&&!$('brief-control').hidden&&$('brief').value.trim()&&(q.selection||q.text.includes('◇')||['poetry','slogan','acrostic'].includes(kind)))q.brief=$('brief').value.trim();
+ if(kind==='creative'&&!q.brief&&!$('prose-control').hidden&&$('prose').value==='sentence')q.creativePolicy='sentence';
+ if(kind==='phrase'&&!q.selection&&!text.includes('◇')&&!q.meaning){
+    const lookup=$('lookup').value;
+    if(lookup==='index'){q.mode='baseline'}
+    else if(lookup==='description'||(lookup==='auto'&&!q.mode&&text.trim().split(/\s+/u).length>1))q.meaning=text.trim();
+ }
+ if(q.meaning&&q.meaning.length>480)throw Error('Shorten the description to 480 characters or fewer.');
+ if(slotCue&&q.mode&&!['hybrid','context'].includes(q.mode))throw Error('Use Choose by task, context or verified search to fit a meaning into the draft.');
+ if(kind==='phrase'&&!q.selection&&!text.includes('◇')&&!$('brief-control').hidden&&$('brief').value.trim())throw Error('For a separate lookup, describe the style in Meaning and clear Creative direction. Add ◇ or select words to direct a draft edit.');
+ if(q.meaning&&!slotCue&&q.mode&&!['baseline','hybrid'].includes(q.mode))throw Error('Choose by task or use verified search to look up a meaning.');
+ const formDraft=['poetry','acrostic','slogan','palindrome'].includes(kind)&&!q.selection&&!q.text.includes('◇');
+ if(formDraft&&kind==='slogan')q.placement=$('placement').value;
+ const applies=(!q.meaning||slotCue)&&(['best','creative','phrase','palindrome','poetry','slogan','acrostic'].includes(kind)&&(q.text.includes('◇')||q.selection)||formDraft);
+ if(applies&&!formDraft&&!text.includes('◇'))selectionTarget={start,end};
+ const apply=applies?row=>{
+   if(revision!==ticket||draftBox.value!==text)return;
+   clearResults();undo={before:text,start,end,after:row.completed};
+   draftBox.value=row.completed;const at=row.edits?.length?row.edits[0].span[0]+row.edits[0].insertText.length:formDraft?row.completed.length:(row.edit?.span[0]??q.selection?.start??q.text.indexOf('◇'))+(row.edit?.insertText??row.value).length;
+   draftBox.focus();draftBox.setSelectionRange(at,at);$('undo').hidden=false;
+   if(row.proof?.checks?.length)showProof(row.proof);
+   $('state').textContent='Inserted “'+row.value+'”.';
+ }:null;
+ if(kind==='verify'){route='verify';q={text,constraints,filters,word:text}}
+ if(kind==='checker'||kind==='writing'){route='evaluate';q={text,profile:kind,constraints}}
+ if(kind==='dictionary'||kind==='interpret'){
+  route=kind;q={text};
+  if(kind==='interpret'&&$('draft').selectionEnd>$('draft').selectionStart)q.selection={start:$('draft').selectionStart,end:$('draft').selectionEnd};
+ }
+ const stream=kind==='best'&&q.mode!=='baseline';
+ const headers={'Content-Type':'application/json',Accept:stream?'application/x-ndjson':'application/json'};
+ const resp=await fetch('/v1/'+route,{method:'POST',headers,body:JSON.stringify(q),signal:AbortSignal.any([controller.signal,AbortSignal.timeout(90000)])});
+ let firstMs=null;
+ const r=await readResults(resp,item=>{
+   if(ticket!==revision)return;
+   firstMs=Math.round(performance.now()-started);showRows(item.candidates,apply);
+   $('state').textContent='Word list · '+firstMs+' ms · refining with local context…';
+ });
+ if(ticket!==revision)return;
+ const wallMs=Math.round(performance.now()-started);
+ const elapsed=firstMs!==null?'word list '+firstMs+' ms · final '+wallMs+' ms':r.elapsedMs!=null?wallMs+' ms':'';
+ if(r.message==='selection')r.message=kind==='best'?'Select one whole word or insert a ◇ at the cursor.':'Select complete words on one line, or insert one ◇.';
+ if(r.message==='gap')r.message='Use one ◇ with a word boundary on each side.';
+ $('state').textContent=[r.state??'ok',elapsed,r.message,...(r.warnings??[]).map(w=>w.message)].filter(Boolean).join(' · ');
+ const mirror=kind==='palindrome';
+ const visible=mirror?[...(r.candidates??[]),...previous]:(r.candidates??[]);
+ showRows(visible,apply,mirror&&Boolean(explore));
+ if(mirror&&visible.length){
+   const suggestions=visible.filter(x=>x.mirrorEvidence?.reading==='suggestion').length;
+   $('state').textContent+=' · '+(r.candidates?.length??0)+' this batch · '+visible.length+' shown ('+suggestions+' suggested) · newest first within each group';
+ }
+ if(r.routing)$('state').textContent+=' · '+r.routing.task+' · '+(r.routing.models.map(id=>id.split('/').pop()).join(' + ')||'no model used');
+ if(r.mode)$('state').textContent+=' · '+r.mode+(r.exploration?' · batch '+(r.exploration.batch+1):'');
+ const moreAllowed=kind==='palindrome'||(['poetry','slogan','acrostic','creative','phrase'].includes(kind)&&['hybrid','context'].includes(r.mode)&&
+    (kind!=='phrase'||q.meaning||q.selection||text.includes('◇')||r.trace?.task?.kind==='meaning'));
+ if(moreAllowed&&r.candidates?.length){
+   const prior=[...(explore?.exclude??[]),...r.candidates.map(c=>c.value)].slice(-100);
+   while(prior.join('').length>32000)prior.shift();
+   $('explore').hidden=false;
+   if(mirror&&(visible.length>=100||prior.length<visible.length||prior.join('').length+5*Math.max(...prior.map(s=>s.length))>32000)){
+     $('explore').hidden=true;
+     $('state').textContent+=' · Browse limit reached. Change the draft or mode to begin another search.';
+   }else $('explore').onclick=()=>{if(ticket===revision)runRequest(0,{batch:(explore?.batch??0)+1,exclude:prior},mirror?visible:[])};
+ }
+ if(r.page){
+   const p=r.page;
+   $('pagination').hidden=false;$('results').start=p.offset+1;
+   $('range').textContent=p.totalKnown?(p.total?(p.offset+1)+'–'+(p.offset+r.candidates.length)+' of '+p.total:'0 matches')+' · '+p.scope:'Total unknown · missing pronunciation';
+   $('next').disabled=p.next===null;$('back').disabled=p.previous===null;
+   $('next').onclick=()=>runRequest(p.next);$('back').onclick=()=>runRequest(p.previous);
+ }
+ if(r.empty){
+   const why=document.createElement('p');
+   why.textContent=r.feasibility?.conflicts?.map(item=>item.reason).join(' · ')||
+     (r.emptyReason==='no-new-verified-candidate'?'No new verified option in this batch. Run again to return to the first list.':r.emptyReason==='missing-evidence'?'A pronunciation is missing. Check the draft form for details.':
+      r.emptyReason==='unavailable'?'The search service is unavailable.':'The search found no verified option within its limits.');
+   $('form-proof').append(why);
+ }
+ if(r.document)showProof(r.document);
+ if(r.constraint)showProof(r.constraint);
+ for(const issue of r.diagnostics?.issues??[])showFinding(issue,text,constraints,ticket);
+ for(const word of r.diagnostics?.spelling??[]){
+   if(r.diagnostics.issues.some(i=>i.start===word.start&&i.end===word.end))continue;
+   showFinding({span:[word.start,word.end],message:'Not listed in the core dictionary',
+      alternatives:word.suggestions.map(value=>({value,sources:['Lexicon']}))},text,constraints,ticket);
+ }
+ if(kind==='dictionary'&&r.coverage)showDictionary(r);
+ if(kind==='interpret'&&r.state==='ambiguous')$('state').textContent='Several readings remain possible · '+elapsed;
+ if(kind==='interpret'&&r.state==='pending')$('state').textContent='Draft in progress · dictionary readings only';
+ if(kind==='interpret'&&r.state==='needs-selection')$('state').textContent='Select a complete word in the draft.';
+ if(kind==='interpret')for(const entry of r.readings??[]){
+   const label=(entry.senseId===r.preferredSenseId?'Possible sense · ':r.alternativeSenseIds?.includes(entry.senseId)?'Compare · ':'')+entry.pos.join('/');
+   appendResult(label,entry.reading+' · '+entry.source);
+ }
+ if(r.diagnostics){
+   const runs=r.diagnostics.runs;
+   const reduced=runs.filter(x=>['failed','skipped','partial','unavailable'].includes(x.status));
+   if(reduced.length)appendResult('Partial coverage',reduced.map(x=>x.source+' '+x.status).join(', '));
+   if(r.state==='no-issue'&&!r.diagnostics.spelling.length)appendResult('No findings','Checked rules only');
+   if(text.includes('◇'))appendResult('Draft in progress','Dependencies across the gap are unresolved.');
+ }
+ $('raw').textContent=JSON.stringify(r,null,2);
+ }catch(e){if(ticket===revision){
+   if(controller.signal.aborted){clearResults();$('state').textContent='Request cancelled.';}
+   else {$('state').textContent=explainFailure(e);if(e.name==='TimeoutError'||e.name==='TypeError')health()}
+ }}finally{activeRequest=null;$('cancel-run').hidden=true;$('run').disabled=false}
+};
+</script></html>

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RÊVER lexical record v0.1",
+  "description": "A spelling-level entry. POS and morphology describe evidence, not confirmed senses. Unknown properties remain null or empty with explicit coverage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","id","language","surface","lookupKey","palindromeKey","forms","pos","morphology","lemma","frequency","phonetics","semantics","sources","coverage","legacy"],
+  "properties": {
+    "schemaVersion": {"const":"0.1.0"},
+    "id": {"type":"string","pattern":"^en:.+"},
+    "language": {"const":"en"},
+    "surface": {"type":"string","minLength":1},
+    "lookupKey": {"type":"string","minLength":1},
+    "palindromeKey": {"type":"string","pattern":"^[a-z]*$"},
+    "forms": {"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string","minLength":1}},
+    "pos": {"type":"array","items":{"type":"object","additionalProperties":false,"required":["tag","role","source","status"],"properties":{"tag":{"enum":["PRON","DET","ADP","CONJ","ADV","INTJ","ADJ","NOUN","VERB","AUX","PROPN"]},"role":{"type":"string"},"source":{"const":"legacy-core"},"status":{"const":"unverified-hint"}}}},
+    "morphology": {"type":"array","items":{"type":"object","additionalProperties":false,"required":["feature","value","role","source","status"],"properties":{"feature":{"enum":["number","verbForm","tense"]},"value":{"enum":["plural","base","thirdPersonSingular","past"]},"role":{"type":"string"},"source":{"const":"legacy-core"},"status":{"const":"unverified-hint"}}}},
+    "lemma": {"type":"null"},
+    "frequency": {"type":"null"},
+    "phonetics": {"type":"null"},
+    "semantics": {"type":"null"},
+    "sources": {"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["source","surface","role"],"properties":{"source":{"enum":["legacy-core","legacy-scowl","user-custom"]},"surface":{"type":"string","minLength":1},"role":{"type":["string","null"]}}}},
+    "coverage": {"type":"object","additionalProperties":false,"required":["pos","morphology","lemma","frequency","phonetics","semantics"],"properties":{"pos":{"enum":["unknown","unverified-hint"]},"morphology":{"enum":["unknown","unverified-hint"]},"lemma":{"const":"unknown"},"frequency":{"const":"unknown"},"phonetics":{"const":"unknown"},"semantics":{"const":"unknown"}}},
+    "legacy": {"type":"object","additionalProperties":false,"required":["roles","extended"],"properties":{"roles":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}},"extended":{"type":"boolean"}}}
+  }
+}

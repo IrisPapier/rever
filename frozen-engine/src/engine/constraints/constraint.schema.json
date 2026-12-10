@@ -1,0 +1,420 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rêver atomic word constraint v0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "scope",
+    "strength",
+    "kind",
+    "params"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "const": "word"
+    },
+    "strength": {
+      "enum": [
+        "hard",
+        "soft"
+      ]
+    },
+    "weight": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "kind": {
+      "enum": [
+        "startsWith",
+        "endsWith",
+        "contains",
+        "excludes",
+        "pattern",
+        "atPosition",
+        "length",
+        "pos",
+        "lemma",
+        "morphology",
+        "anagram",
+        "letterPool"
+      ]
+    },
+    "params": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "orthography": {
+      "type": "object",
+      "properties": {
+        "caseSensitive": {
+          "type": "boolean"
+        },
+        "periodSensitive": {
+          "const": true
+        }
+      },
+      "required": [
+        "caseSensitive",
+        "periodSensitive"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "strength": {
+            "const": "soft"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "weight"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "weight"
+          ]
+        }
+      }
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "startsWith"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "orthography": {
+                  "$ref": "#/$defs/orthography"
+                }
+              },
+              "required": [
+                "text",
+                "orthography"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "endsWith"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "orthography": {
+                  "$ref": "#/$defs/orthography"
+                }
+              },
+              "required": [
+                "text",
+                "orthography"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "contains"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "orthography": {
+                  "$ref": "#/$defs/orthography"
+                }
+              },
+              "required": [
+                "text",
+                "orthography"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "excludes"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "orthography": {
+                  "$ref": "#/$defs/orthography"
+                }
+              },
+              "required": [
+                "text",
+                "orthography"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "pattern"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "orthography": {
+                  "$ref": "#/$defs/orthography"
+                }
+              },
+              "required": [
+                "text",
+                "orthography"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "atPosition"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "orthography": {
+                  "$ref": "#/$defs/orthography"
+                }
+              },
+              "required": [
+                "index",
+                "text",
+                "orthography"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "length"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "unit": {
+                  "enum": [
+                    "letters",
+                    "codePoints"
+                  ]
+                }
+              },
+              "required": [
+                "min",
+                "max",
+                "unit"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "pos"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "tags": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "ADJ",
+                      "ADV",
+                      "AUX",
+                      "COMPL",
+                      "CONJ",
+                      "DET",
+                      "INTJ",
+                      "NOUN",
+                      "ADP",
+                      "PRON",
+                      "PROPN",
+                      "VERB"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "tags"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "lemma"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "orthography": {
+                  "$ref": "#/$defs/orthography"
+                }
+              },
+              "required": [
+                "text",
+                "orthography"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "morphology"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "feature": {
+                  "enum": [
+                    "number",
+                    "verbForm",
+                    "tense",
+                    "degree",
+                    "person"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "feature",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "anagram"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "letters": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "orthography": {
+                  "$ref": "#/$defs/orthography"
+                }
+              },
+              "required": [
+                "letters",
+                "orthography"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "letterPool"
+            },
+            "params": {
+              "type": "object",
+              "properties": {
+                "letters": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "orthography": {
+                  "$ref": "#/$defs/orthography"
+                }
+              },
+              "required": [
+                "letters",
+                "orthography"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

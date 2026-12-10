@@ -1,0 +1,129 @@
+{
+  "scope": "local-public-first-release-candidate",
+  "codeBaseline": "64b863ff16b7303723f164b9069407a291de9fd1",
+  "productUi": "274cfca61f643a7ad55aa60ce64ec2d610a10da0",
+  "productUiPackaged": {
+    "palindrome": "fede3d925ac5763267d8117433a7cbc69e6973a1",
+    "explore": "59f95bf655797ca488f33980cdc7c00fd84b6807",
+    "lipogram": "f309fed59b852531edaeed1735144b447114505e",
+    "bestWord": "274cfca61f643a7ad55aa60ce64ec2d610a10da0"
+  },
+  "languageBuild": "8dfa077bff833c204e5bd11f53469ffaff369704",
+  "languageAPI": "1.2",
+  "languageDataTree": "d5d7eeeb598707c4f62e46a74ba90b752049bfe2",
+  "checkerPatch": "44a933397b753cc940a0cdfc2f5721c6db3c7e6e",
+  "platforms": {
+    "Mac": {
+      "runtimeBuild": "df83e5b0c10bbd90842dd52b7d0844e6769083f8",
+      "strategy": "8dfa077bff833c204e5bd11f53469ffaff369704",
+      "releaseProfile": "mlx-context-directed"
+    },
+    "Windows": {
+      "runtimeBuild": "d6b9901831db53b437ae81283a4f808a7685911f",
+      "strategy": "8858b853616299603e5b822d5a582c80994f5ed1",
+      "releaseProfile": "gguf-base"
+    }
+  },
+  "windowsOverlay": {
+    "replacementsOrAdditions": [
+      "Diagnostics-Rever.cmd",
+      "Start-Rever-Chrome.cmd",
+      "Start-Rever.cmd",
+      "app/palindrome-editor.html",
+      "app/palindrome-notebook-release.mjs",
+      "app/palindrome-notebook-worker.mjs",
+      "app/palindrome-notebook.mjs",
+      "app/palindrome-product.mjs",
+      "app/palindrome-studio.mjs",
+      "app/studio.mjs",
+      "frozen-engine/intelligence/build-receipt.json",
+      "frozen-engine/intelligence/campaign.mjs",
+      "frozen-engine/intelligence/engine.mjs",
+      "frozen-engine/intelligence/gguf_runtime.py",
+      "frozen-engine/intelligence/mirror-review.mjs",
+      "frozen-engine/intelligence/model.py",
+      "frozen-engine/intelligence/reading_judge.py",
+      "frozen-engine/intelligence/server.mjs",
+      "frozen-engine/intelligence/studio_tasks.py",
+      "frozen-engine/intelligence/worker.mjs",
+      "integration/constraint-controls.js",
+      "integration/language-embed.js",
+      "integration/language-lock.json",
+      "integration/workbench-view.js",
+      "integration/workbench.mjs",
+      "runtime-candidate/launch.mjs",
+      "runtime-candidate/report-hardware.ps1",
+      "runtime-candidate/windows-chrome.mjs",
+      "universe/app.mjs",
+      "universe/brand.mjs",
+      "universe/chinese-script.mjs",
+      "universe/copy.mjs",
+      "universe/domains.mjs",
+      "universe/editor-suggestions.mjs",
+      "universe/index.html",
+      "universe/library.mjs",
+      "universe/literary-reading.mjs",
+      "universe/meaning.mjs",
+      "universe/navigation.mjs",
+      "universe/palindrome-settings.mjs",
+      "universe/personal-keys.mjs",
+      "universe/personal-storage.mjs",
+      "universe/rhyme.mjs",
+      "universe/scene.mjs",
+      "universe/studio-writing.mjs",
+      "universe/suggestions.mjs",
+      "universe/vendor/OrbitControls.js",
+      "universe/vendor/globe-atmosphere.js",
+      "universe/verse.mjs",
+      "universe/word-context.mjs"
+    ],
+    "removeForWindows": [
+      "Diagnostics-Rêver.command",
+      "Start-Rêver.command",
+      "frozen-engine/intelligence/campaign_leads.py",
+      "frozen-engine/intelligence/gguf-q5-lock.json",
+      "frozen-engine/intelligence/mirror-clause.mjs",
+      "frozen-engine/intelligence/mirror-images.mjs",
+      "frozen-engine/intelligence/mirror-project.mjs",
+      "frozen-engine/intelligence/mirror-reading.mjs",
+      "frozen-engine/intelligence/mirror-voice.mjs",
+      "frozen-engine/intelligence/mirror_fluency.py",
+      "frozen-engine/intelligence/sign-copy.mjs"
+    ]
+  },
+  "publicCatalog": {
+    "edition": "public-bibliography",
+    "admittedSha256": {
+      "universe/catalog/works.mjs": "70df39996ac8df77acab904e0aa37523e1e13123fc0c976e349076920318a144",
+      "universe/catalog/introductions.mjs": "8c5d2f46d61ec10220a36c1ca8b1818989a651cc9d22d8d91ee6091d314c8a1e",
+      "universe/catalog/selected-readings.mjs": "0718691562071b32bad06bd47fc48d3f7c9226474bdb1bf9af944b85b634f6a2"
+    },
+    "counts": {
+      "visible": 1616,
+      "archived": 65,
+      "references": 4,
+      "linkOnly": 1680,
+      "englishExcerpts": 5,
+      "originalTexts": 0,
+      "introductions": 0
+    },
+    "englishEditionIds": [
+      "book-of-ruth",
+      "ecclesiastes",
+      "psalm-117",
+      "psalm-23",
+      "song-of-songs"
+    ]
+  },
+  "releaseAttachments": [],
+  "notebookData": {
+    "version": "20261210.1",
+    "path": "data/mirror-notebook/lexicon.mjs",
+    "sha256": "1c31e791b9dea66bebb1ec882208b3389dce3f2c9794012b98e5839c13b27577"
+  },
+  "optionalMoby": {
+    "default": "recipe-only",
+    "readme": "docs/licensing/MOBY-LOCAL.md"
+  },
+  "curationEdition": "public-bibliography"
+}

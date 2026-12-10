@@ -1,0 +1,60 @@
+{
+  "version": "20261210.1",
+  "sourceCommit": "34b8070318e7ec83ed030901c77c93f558347a47",
+  "records": 17219,
+  "vocabulary": 17107,
+  "sha256": "1c31e791b9dea66bebb1ec882208b3389dce3f2c9794012b98e5839c13b27577",
+  "inputs": [
+    {
+      "bytes": 6243987,
+      "path": "esdb/lexicon.json.gz",
+      "rows": 371604,
+      "sha256": "e2cfdfa1718d45b9e11ef320f1788ef1abdd531dfea7b8d71c3c8fcb817a9bfd",
+      "source": "esdb"
+    },
+    {
+      "bytes": 2880525,
+      "path": "specialist/morphology.json.gz",
+      "rows": 309968,
+      "sha256": "0e17c8d406f5d3b1e08005287e793b030bb0ecac3b82733e8464ddeab43954a7",
+      "source": "specialist"
+    },
+    {
+      "bytes": 1277631,
+      "path": "specialist/syntax.json.gz",
+      "rows": 99806,
+      "sha256": "253f767fbd31fc0d11cd7b1e090c785c28515255cb9c59a9f02503f468ab020c",
+      "source": "specialist"
+    },
+    {
+      "bytes": 1494836,
+      "path": "wordfreq/large_en.msgpack.gz",
+      "rows": 321180,
+      "sha256": "dffae8066b78dce0a6667cf5f58e567054f902674667090a7ac8a8a44628b05c",
+      "source": "wordfreq"
+    },
+    {
+      "bytes": 11682,
+      "inflectionInputSha256": "5cc5edc9c56be70fd5e46ea54a6e5f7bb9be56226c8989caa4fc647d46ef11ba",
+      "inputSha256": "259d0283ebe7b027be730538d2c77c10f13f09bb824106306fbf5838d0a629f5",
+      "path": "specialist/pronouns-v0.4.json",
+      "rows": 87,
+      "schemaVersion": "0.4.0",
+      "sha256": "bcc210a67418d5ea236accfb912b593879378cc0505520e7897600d46c3c6e56",
+      "source": "specialist",
+      "sourceVersion": "SPECIALIST Lexicon 2026 (Lexical Tools 2026 release, 2025-12-18)"
+    },
+    {
+      "bytes": 1147080,
+      "path": "core/candidates.json.gz",
+      "rows": 183702,
+      "sha256": "f57d881c70592a583a20d47e5ccca42c9d10d6b2ee91fd0b673f75c345c697e7",
+      "source": "core"
+    }
+  ],
+  "versions": {
+    "esdb": "en-wl/wordlist v2 commit f7f278cd811efadb2439be5e514b7eacfe099444",
+    "specialist": "SPECIALIST Lexicon 2026 (Lexical Tools 2026 release, 2025-12-18)",
+    "wordfreq": "wordfreq master commit 912caf64b657478d1dff1138efdc078947d54bb1, English large cBpack"
+  }
+}

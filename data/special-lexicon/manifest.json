@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "sourceHashes": {
+    "LEXICON": "259d0283ebe7b027be730538d2c77c10f13f09bb824106306fbf5838d0a629f5",
+    "moby-acronyms.txt": "e1c3bfa52dd69d3753d1175bf9fdf6df3d80a254312731ac5d95d99d14523a67",
+    "esdb": "e2cfdfa1718d45b9e11ef320f1788ef1abdd531dfea7b8d71c3c8fcb817a9bfd"
+  },
+  "mobySource": "https://raw.githubusercontent.com/Hyneman/moby-project/672f6bdca054c42d375f065ffee87e8ceba0c242/moby/mwords/6213acro.nym",
+  "mobyGitBlob": "f215f8e38849414a9a03a79e36376c32f35499d4",
+  "packs": [
+    {
+      "path": "specialist-0.json.gz",
+      "kind": "specialist",
+      "bytes": 481485,
+      "sha256": "f2496073d8c5429a982848b8ffd73c8eea064e4bc6e98121cef31def29af73c0"
+    },
+    {
+      "path": "specialist-1.json.gz",
+      "kind": "specialist",
+      "bytes": 490951,
+      "sha256": "70341a1642c332bbbe21c184f4dd0b365fd5722b8462875f8a1754a560427cf9"
+    },
+    {
+      "path": "specialist-2.json.gz",
+      "kind": "specialist",
+      "bytes": 475370,
+      "sha256": "5883f9d8ac1a67fd2013e2e2bbab9aaf6ec727005c75650c75044d1cd5e7768f"
+    },
+    {
+      "path": "specialist-3.json.gz",
+      "kind": "specialist",
+      "bytes": 484208,
+      "sha256": "503af4e7a3485be3394c04c4620a3aac984d675855ad188f5d9a5c9ec2e3f865"
+    },
+    {
+      "path": "targets-0.json.gz",
+      "kind": "targets",
+      "bytes": 335383,
+      "sha256": "17def9213833fb07b0c423d8599a95e7b0add4eec44175f7111f795ee8329eb0"
+    },
+    {
+      "path": "targets-1.json.gz",
+      "kind": "targets",
+      "bytes": 328289,
+      "sha256": "8c815ecd1205d707361de9bfe3b87e68ee7daba980291ca6e0550ba807cc83bd"
+    },
+    {
+      "path": "targets-2.json.gz",
+      "kind": "targets",
+      "bytes": 333306,
+      "sha256": "b2488348dbc5b6d5feef4272714704133d3b0b34fecd6659abf5888c636d7153"
+    },
+    {
+      "path": "targets-3.json.gz",
+      "kind": "targets",
+      "bytes": 326517,
+      "sha256": "e8815d01eaa50421fbb9eabd00ba1a1f38e58373f4f1da28056475eaeb788d96"
+    },
+    {
+      "path": "esdb.json.gz",
+      "kind": "esdb",
+      "bytes": 4641,
+      "sha256": "662067702109b0ee5e465b9262f4107d0920305dc46b8591085ccb73ef044c2d"
+    },
+    {
+      "path": "usage.json.gz",
+      "kind": "usage",
+      "bytes": 1410,
+      "sha256": "15de7f027d3abd969faa2fa5dcc3f3d5178378322df7ce30c6a9afc76909e39c"
+    },
+    {
+      "path": "moby.json.gz",
+      "kind": "moby",
+      "bytes": 15740,
+      "sha256": "86e0a6a4182488366e31d64117ef5f29b14d34b712f9dab2c9fc0aff093e9b35"
+    }
+  ],
+  "stats": {
+    "abbreviation_of": 23989,
+    "acronym_of": 67675,
+    "specialistRecords": 47479,
+    "specialistBaseForms": 44978,
+    "specialistRelations": 91664,
+    "targetIds": 71905,
+    "resolvedTargetIds": 71905,
+    "mobyForms": 6205,
+    "esdbAbbrRows": 654,
+    "esdbUsageRows": 168
+  }
+}

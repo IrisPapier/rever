@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "0.1.0",
+  "language": "en",
+  "sourceBaseline": {
+    "commit": "4b9298e8690495e3c68e88726f2765551e6747d4",
+    "file": "app/rever.html",
+    "gitBlob": "fe70c52354be50bc5f41dcce170a11294056bb69",
+    "sha256": "1fffd30de1b9961b4d663ee052deed42376522b631c98a9a66af613bcd3521df"
+  },
+  "sourceBlocks": {
+    "groups": {
+      "sha256": "34777641d4a568652e6e08084a3a448499262b55edbf51085e4f01c3b5aac619",
+      "source": "legacy-core",
+      "description": "Project-maintained role lists; unverified POS/morphology hints"
+    },
+    "spellings": {
+      "sha256": "9ee5707cd51285bd4ab1933f6e9c32f3367735a07a8b54476a893ad14c0a97a9",
+      "source": "legacy-scowl",
+      "description": "Bundled spelling inventory; not POS or frequency evidence",
+      "notice": "THIRD_PARTY_NOTICES.md",
+      "licenseText": "third_party/SCOWL-COPYRIGHT.txt",
+      "upstreamVersion": null
+    }
+  },
+  "externalSources": {
+    "esdb": {
+      "status": "not-integrated"
+    },
+    "frequency": {
+      "status": "not-integrated"
+    },
+    "phonetics": {
+      "status": "not-integrated"
+    },
+    "semantics": {
+      "status": "not-integrated"
+    }
+  }
+}

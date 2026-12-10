@@ -1,0 +1,27 @@
+{
+  "schemaVersion":"0.2.0",
+  "acquired":"2026-12-03",
+  "versions":{
+    "esdb":"en-wl/wordlist v2 commit f7f278cd811efadb2439be5e514b7eacfe099444",
+    "specialist":"SPECIALIST Lexicon 2026 (Lexical Tools 2026 release, 2025-12-18)",
+    "wordnet":"Open English WordNet 2025 edition (2025-12-31)",
+    "wordfreq":"wordfreq master commit 912caf64b657478d1dff1138efdc078947d54bb1, English large cBpack",
+    "cmudict":"cmusphinx/cmudict commit 74790861f652b15e4ac49015a90074ad62a27690"
+  },
+  "esdb":{"repository":"https://github.com/en-wl/wordlist.git","commit":"f7f278cd811efadb2439be5e514b7eacfe099444"},
+  "files":{
+    "LEXICON":"259d0283ebe7b027be730538d2c77c10f13f09bb824106306fbf5838d0a629f5",
+    "inflVars.data":"5cc5edc9c56be70fd5e46ea54a6e5f7bb9be56226c8989caa4fc647d46ef11ba",
+    "oewn.zip":"7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51",
+    "cmudict.dict":"81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "large_en.msgpack.gz":"dffae8066b78dce0a6667cf5f58e567054f902674667090a7ac8a8a44628b05c"
+  },
+  "urls":{
+    "LEXICON":"https://data.lhncbc.nlm.nih.gov/public/lsg/lexicon/2026/release/LEX_DOC/LEXICON",
+    "inflVars.data":"https://data.lhncbc.nlm.nih.gov/public/lsg/lexicon/2026/release/LEX_DOC/MISC/inflVars.data",
+    "oewn.zip":"https://en-word.net/static/english-wordnet-2025-json.zip",
+    "cmudict.dict":"https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+    "large_en.msgpack.gz":"https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/wordfreq/data/large_en.msgpack.gz"
+  },
+  "excluded":["Kaikki","UniMorph","LemmInflect"]
+}

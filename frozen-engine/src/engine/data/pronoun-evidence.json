@@ -1,0 +1,1931 @@
+{
+  "fieldsByCategory": {
+    "adj": [
+      "abbreviation_of",
+      "acronym_of",
+      "base",
+      "cat",
+      "compl",
+      "entry",
+      "nominalization",
+      "position",
+      "spelling_variant",
+      "stative",
+      "variants"
+    ],
+    "adv": [
+      "abbreviation_of",
+      "acronym_of",
+      "base",
+      "broad_negative",
+      "cat",
+      "entry",
+      "interrogative",
+      "modification_type",
+      "negative",
+      "spelling_variant",
+      "variants"
+    ],
+    "aux": [
+      "base",
+      "cat",
+      "entry",
+      "variant"
+    ],
+    "compl": [
+      "base",
+      "cat",
+      "entry"
+    ],
+    "conj": [
+      "abbreviation_of",
+      "base",
+      "cat",
+      "entry",
+      "negative",
+      "spelling_variant"
+    ],
+    "det": [
+      "base",
+      "cat",
+      "demonstrative",
+      "entry",
+      "interrogative",
+      "negative",
+      "variants"
+    ],
+    "modal": [
+      "base",
+      "cat",
+      "entry",
+      "variant"
+    ],
+    "noun": [
+      "abbreviation_of",
+      "acronym_of",
+      "base",
+      "cat",
+      "compl",
+      "entry",
+      "nominalization_of",
+      "proper",
+      "spelling_variant",
+      "trademark",
+      "variants"
+    ],
+    "prep": [
+      "abbreviation_of",
+      "acronym_of",
+      "base",
+      "broad_negative",
+      "cat",
+      "entry",
+      "negative",
+      "spelling_variant"
+    ],
+    "pron": [
+      "base",
+      "cat",
+      "entry",
+      "gender",
+      "interrogative",
+      "spelling_variant",
+      "type",
+      "variants"
+    ],
+    "verb": [
+      "abbreviation_of",
+      "acronym_of",
+      "base",
+      "cat",
+      "cplxtran",
+      "ditran",
+      "entry",
+      "intran",
+      "intran;part(about)",
+      "intran;part(across)",
+      "intran;part(ahead)",
+      "intran;part(along)",
+      "intran;part(aloud)",
+      "intran;part(apart)",
+      "intran;part(around)",
+      "intran;part(aside)",
+      "intran;part(away)",
+      "intran;part(back)",
+      "intran;part(behind)",
+      "intran;part(by)",
+      "intran;part(down)",
+      "intran;part(forth)",
+      "intran;part(forward)",
+      "intran;part(forwards)",
+      "intran;part(free)",
+      "intran;part(in)",
+      "intran;part(near)",
+      "intran;part(off)",
+      "intran;part(on)",
+      "intran;part(open)",
+      "intran;part(out)",
+      "intran;part(over)",
+      "intran;part(round)",
+      "intran;part(through)",
+      "intran;part(to)",
+      "intran;part(together)",
+      "intran;part(under)",
+      "intran;part(up)",
+      "intran;part(without)",
+      "link",
+      "nominalization",
+      "spelling_variant",
+      "tran",
+      "variants"
+    ]
+  },
+  "inputSha256": "259d0283ebe7b027be730538d2c77c10f13f09bb824106306fbf5838d0a629f5",
+  "records": {
+    "E0003242": {
+      "base": [
+        "I"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0003242"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "subj"
+      ],
+      "variants": [
+        "fst_sing"
+      ]
+    },
+    "E0008090": {
+      "base": [
+        "all"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0008090"
+      ],
+      "type": [
+        "univ",
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0009230": {
+      "base": [
+        "another"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0009230"
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0009845": {
+      "base": [
+        "any"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0009845"
+      ],
+      "type": [
+        "indef(nonassert)",
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0009846": {
+      "base": [
+        "anybody"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0009846"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "indef(nonassert)",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0009848": {
+      "base": [
+        "anyone"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0009848"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "indef(nonassert)",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0009849": {
+      "base": [
+        "anything"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0009849"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "type": [
+        "indef(nonassert)",
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0013803": {
+      "base": [
+        "both"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0013803"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0024305": {
+      "base": [
+        "each"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0024305"
+      ],
+      "type": [
+        "univ"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0024306": {
+      "base": [
+        "each other"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0024306"
+      ],
+      "type": [
+        "refl"
+      ],
+      "variants": [
+        "fst_plur",
+        "sec_plur",
+        "thr_plur"
+      ]
+    },
+    "E0024627": {
+      "base": [
+        "either"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0024627"
+      ],
+      "type": [
+        "indef(nonassert)",
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0026452": {
+      "base": [
+        "everybody"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0026452"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "univ",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0026454": {
+      "base": [
+        "everyone"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0026454"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "univ",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0026455": {
+      "base": [
+        "everything"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0026455"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "type": [
+        "univ",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0027690": {
+      "base": [
+        "few"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0027690"
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0027692": {
+      "base": [
+        "fewer"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0027692"
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0030712": {
+      "base": [
+        "half"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0030712"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0030918": {
+      "base": [
+        "he"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0030918"
+      ],
+      "gender": [
+        "pers(masc)"
+      ],
+      "type": [
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0031374": {
+      "base": [
+        "her"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0031374"
+      ],
+      "gender": [
+        "pers(fem)"
+      ],
+      "type": [
+        "poss",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0031460": {
+      "base": [
+        "hers"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0031460"
+      ],
+      "gender": [
+        "pers(fem)"
+      ],
+      "type": [
+        "possnom"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0031461": {
+      "base": [
+        "herself"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0031461"
+      ],
+      "gender": [
+        "pers(fem)"
+      ],
+      "type": [
+        "refl",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0031685": {
+      "base": [
+        "him"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0031685"
+      ],
+      "gender": [
+        "pers(masc)"
+      ],
+      "type": [
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0031687": {
+      "base": [
+        "himself"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0031687"
+      ],
+      "gender": [
+        "pers(masc)"
+      ],
+      "type": [
+        "refl",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0031715": {
+      "base": [
+        "his"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0031715"
+      ],
+      "gender": [
+        "pers(masc)"
+      ],
+      "type": [
+        "poss",
+        "possnom"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0036100": {
+      "base": [
+        "it"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0036100"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0036119": {
+      "base": [
+        "its"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0036119"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "type": [
+        "poss"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0036120": {
+      "base": [
+        "itself"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0036120"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "type": [
+        "refl",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0037298": {
+      "base": [
+        "less"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0037298"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0038865": {
+      "base": [
+        "many"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0038865"
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0039151": {
+      "base": [
+        "me"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0039151"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "obj"
+      ],
+      "variants": [
+        "fst_sing"
+      ]
+    },
+    "E0040349": {
+      "base": [
+        "mine"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0040349"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "possnom"
+      ],
+      "variants": [
+        "fst_sing"
+      ]
+    },
+    "E0041166": {
+      "base": [
+        "much"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0041166"
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0041520": {
+      "base": [
+        "my"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0041520"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "poss"
+      ],
+      "variants": [
+        "fst_sing"
+      ]
+    },
+    "E0041767": {
+      "base": [
+        "myself"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0041767"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "spelling_variant": [
+        "myselfe"
+      ],
+      "type": [
+        "refl",
+        "obj"
+      ],
+      "variants": [
+        "fst_sing"
+      ]
+    },
+    "E0042156": {
+      "base": [
+        "neither"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0042156"
+      ],
+      "type": [
+        "indef(neg)"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0042734": {
+      "base": [
+        "nobody"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0042734"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "indef(neg)",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0042838": {
+      "base": [
+        "none"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0042838"
+      ],
+      "type": [
+        "indef(neg)",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0043101": {
+      "base": [
+        "nothing"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0043101"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "type": [
+        "indef(neg)",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0043147": {
+      "base": [
+        "noone"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0043147"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "spelling_variant": [
+        "no one",
+        "no-one",
+        "noöne"
+      ],
+      "type": [
+        "indef(neg)",
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0043814": {
+      "base": [
+        "one"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0043814"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0043820": {
+      "base": [
+        "oneself"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0043820"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "refl",
+        "obj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0043821": {
+      "base": [
+        "one's"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0043821"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "poss"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0044486": {
+      "base": [
+        "our"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0044486"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "poss"
+      ],
+      "variants": [
+        "fst_plur"
+      ]
+    },
+    "E0044487": {
+      "base": [
+        "ours"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0044487"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "possnom"
+      ],
+      "variants": [
+        "fst_plur"
+      ]
+    },
+    "E0044488": {
+      "base": [
+        "ourselves"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0044488"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "refl",
+        "obj"
+      ],
+      "variants": [
+        "fst_plur"
+      ]
+    },
+    "E0055470": {
+      "base": [
+        "several"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0055470"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0055585": {
+      "base": [
+        "she"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0055585"
+      ],
+      "gender": [
+        "pers(fem)"
+      ],
+      "type": [
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0056729": {
+      "base": [
+        "some"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0056729"
+      ],
+      "type": [
+        "indef(assert)",
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0056730": {
+      "base": [
+        "somebody"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0056730"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "spelling_variant": [
+        "some body",
+        "some-body"
+      ],
+      "type": [
+        "indef(assert)",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0056733": {
+      "base": [
+        "someone"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0056733"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "indef(assert)",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0056737": {
+      "base": [
+        "something"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0056737"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "type": [
+        "indef(assert)",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0060481": {
+      "base": [
+        "that"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0060481"
+      ],
+      "type": [
+        "dem",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0060502": {
+      "base": [
+        "their"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0060502"
+      ],
+      "type": [
+        "poss"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0060503": {
+      "base": [
+        "theirs"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0060503"
+      ],
+      "type": [
+        "possnom"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0060513": {
+      "base": [
+        "them"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0060513"
+      ],
+      "type": [
+        "obj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0060516": {
+      "base": [
+        "themselves"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0060516"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "refl",
+        "obj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0060614": {
+      "base": [
+        "these"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0060614"
+      ],
+      "type": [
+        "dem",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0060618": {
+      "base": [
+        "they"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0060618"
+      ],
+      "type": [
+        "subj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0060693": {
+      "base": [
+        "this"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0060693"
+      ],
+      "type": [
+        "dem",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0060729": {
+      "base": [
+        "those"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0060729"
+      ],
+      "type": [
+        "dem",
+        "obj",
+        "subj"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0063733": {
+      "base": [
+        "us"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0063733"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "obj"
+      ],
+      "variants": [
+        "fst_plur"
+      ]
+    },
+    "E0065158": {
+      "base": [
+        "we"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065158"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "subj"
+      ],
+      "variants": [
+        "fst_plur"
+      ]
+    },
+    "E0065275": {
+      "base": [
+        "what"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065275"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "interrogative": [
+        true
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0065277": {
+      "base": [
+        "whatever"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065277"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "interrogative": [
+        true
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0065301": {
+      "base": [
+        "when"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065301"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "interrogative": [
+        true
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0065319": {
+      "base": [
+        "which"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065319"
+      ],
+      "interrogative": [
+        true
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0065321": {
+      "base": [
+        "whichever"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065321"
+      ],
+      "interrogative": [
+        true
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0065383": {
+      "base": [
+        "who"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065383"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "interrogative": [
+        true
+      ],
+      "type": [
+        "subj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0065384": {
+      "base": [
+        "whoever"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065384"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "interrogative": [
+        true
+      ],
+      "type": [
+        "subj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0065403": {
+      "base": [
+        "whom"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065403"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "interrogative": [
+        true
+      ],
+      "spelling_variant": [
+        "whome"
+      ],
+      "type": [
+        "obj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0065404": {
+      "base": [
+        "whomever"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065404"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "interrogative": [
+        true
+      ],
+      "type": [
+        "obj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0065411": {
+      "base": [
+        "whose"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065411"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "interrogative": [
+        true
+      ],
+      "type": [
+        "poss",
+        "possnom"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0065890": {
+      "base": [
+        "you"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065890"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "subj",
+        "obj"
+      ],
+      "variants": [
+        "second"
+      ]
+    },
+    "E0065895": {
+      "base": [
+        "your"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065895"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "poss"
+      ],
+      "variants": [
+        "second"
+      ]
+    },
+    "E0065896": {
+      "base": [
+        "yours"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065896"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "possnom"
+      ],
+      "variants": [
+        "second"
+      ]
+    },
+    "E0065897": {
+      "base": [
+        "yourself"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065897"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "refl",
+        "obj"
+      ],
+      "variants": [
+        "sec_sing"
+      ]
+    },
+    "E0065898": {
+      "base": [
+        "yourselves"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0065898"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "refl",
+        "obj"
+      ],
+      "variants": [
+        "sec_plur"
+      ]
+    },
+    "E0321111": {
+      "base": [
+        "whatsoever"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0321111"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0321178": {
+      "base": [
+        "thou"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0321178"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "subj"
+      ],
+      "variants": [
+        "sec_sing"
+      ]
+    },
+    "E0332228": {
+      "base": [
+        "thyself"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0332228"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "obj",
+        "refl"
+      ],
+      "variants": [
+        "sec_sing"
+      ]
+    },
+    "E0575930": {
+      "base": [
+        "suchlike"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0575930"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0596804": {
+      "base": [
+        "thyselves"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0596804"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "obj",
+        "refl"
+      ],
+      "variants": [
+        "sec_plur"
+      ]
+    },
+    "E0596823": {
+      "base": [
+        "theirselves"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0596823"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "obj",
+        "refl"
+      ],
+      "variants": [
+        "thr_plur"
+      ]
+    },
+    "E0597959": {
+      "base": [
+        "naught"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0597959"
+      ],
+      "gender": [
+        "neut"
+      ],
+      "spelling_variant": [
+        "nought"
+      ],
+      "type": [
+        "obj",
+        "subj",
+        "indef(neg)"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    },
+    "E0598052": {
+      "base": [
+        "whosoever"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0598052"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "interrogative": [
+        true
+      ],
+      "type": [
+        "subj"
+      ],
+      "variants": [
+        "third"
+      ]
+    },
+    "E0725738": {
+      "base": [
+        "thee"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0725738"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "obj"
+      ],
+      "variants": [
+        "second"
+      ]
+    },
+    "E0769735": {
+      "base": [
+        "he/she"
+      ],
+      "cat": [
+        "pron"
+      ],
+      "entry": [
+        "E0769735"
+      ],
+      "gender": [
+        "pers"
+      ],
+      "type": [
+        "subj"
+      ],
+      "variants": [
+        "thr_sing"
+      ]
+    }
+  },
+  "schemaVersion": "0.3.0",
+  "sourceVersion": "SPECIALIST Lexicon 2026 (Lexical Tools 2026 release, 2025-12-18)"
+}

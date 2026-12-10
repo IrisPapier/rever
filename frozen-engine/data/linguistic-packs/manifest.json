@@ -1,0 +1,131 @@
+{
+  "packs": [
+    {
+      "bytes": 6243987,
+      "path": "esdb/lexicon.json.gz",
+      "rows": 371604,
+      "sha256": "e2cfdfa1718d45b9e11ef320f1788ef1abdd531dfea7b8d71c3c8fcb817a9bfd",
+      "source": "esdb"
+    },
+    {
+      "bytes": 2880525,
+      "path": "specialist/morphology.json.gz",
+      "rows": 309968,
+      "sha256": "0e17c8d406f5d3b1e08005287e793b030bb0ecac3b82733e8464ddeab43954a7",
+      "source": "specialist"
+    },
+    {
+      "bytes": 1277631,
+      "path": "specialist/syntax.json.gz",
+      "rows": 99806,
+      "sha256": "253f767fbd31fc0d11cd7b1e090c785c28515255cb9c59a9f02503f468ab020c",
+      "source": "specialist"
+    },
+    {
+      "bytes": 3995463,
+      "path": "wordnet/entries.json.gz",
+      "rows": 185129,
+      "sha256": "2418b922b3b77c6ae9bc0eaa2dd74db04dad526a86d3b0439bb21a2033f0e5bf",
+      "source": "wordnet"
+    },
+    {
+      "bytes": 5749132,
+      "path": "wordnet/synsets.json.gz",
+      "rows": 107519,
+      "sha256": "8638655a67f68ff100f1e91e1c338b8604a8804a38a81fa012fe23d631c61ae9",
+      "source": "wordnet"
+    },
+    {
+      "bytes": 938943,
+      "path": "cmudict/pronunciations.json.gz",
+      "rows": 135164,
+      "sha256": "cce99f8de7fb83f490fd91f4951d0d133b4155abd556b71c9e619739fbda3319",
+      "source": "cmudict"
+    },
+    {
+      "bytes": 1494836,
+      "path": "wordfreq/large_en.msgpack.gz",
+      "rows": 321180,
+      "sha256": "dffae8066b78dce0a6667cf5f58e567054f902674667090a7ac8a8a44628b05c",
+      "source": "wordfreq"
+    },
+    {
+      "bytes": 11682,
+      "inflectionInputSha256": "5cc5edc9c56be70fd5e46ea54a6e5f7bb9be56226c8989caa4fc647d46ef11ba",
+      "inputSha256": "259d0283ebe7b027be730538d2c77c10f13f09bb824106306fbf5838d0a629f5",
+      "path": "specialist/pronouns-v0.4.json",
+      "rows": 87,
+      "schemaVersion": "0.4.0",
+      "sha256": "bcc210a67418d5ea236accfb912b593879378cc0505520e7897600d46c3c6e56",
+      "source": "specialist",
+      "sourceVersion": "SPECIALIST Lexicon 2026 (Lexical Tools 2026 release, 2025-12-18)"
+    },
+    {
+      "bytes": 1147080,
+      "path": "core/candidates.json.gz",
+      "rows": 183702,
+      "sha256": "f57d881c70592a583a20d47e5ccca42c9d10d6b2ee91fd0b673f75c345c697e7",
+      "source": "core"
+    }
+  ],
+  "schemaVersion": "0.2.0",
+  "scope": "research/full ESDB + OEWN + CMUdict + original wordfreq; SPECIALIST runtime overlay",
+  "sources": {
+    "cmudict": "cmusphinx/cmudict commit 74790861f652b15e4ac49015a90074ad62a27690",
+    "esdb": "en-wl/wordlist v2 commit f7f278cd811efadb2439be5e514b7eacfe099444",
+    "specialist": "SPECIALIST Lexicon 2026 (Lexical Tools 2026 release, 2025-12-18)",
+    "wordfreq": "wordfreq master commit 912caf64b657478d1dff1138efdc078947d54bb1, English large cBpack",
+    "wordnet": "Open English WordNet 2025 edition (2025-12-31)"
+  },
+  "stats": {
+    "baseline": {
+      "candidateKeys": 183702,
+      "legacyLookupKeys": 75656
+    },
+    "cmudict": {
+      "esdbIntersection": 68272,
+      "legacyIntersection": 35909,
+      "lookupKeys": 126052,
+      "sourceRows": 135166,
+      "uniquePronunciations": 135164
+    },
+    "core": {
+      "keys": 183702,
+      "legacyUnknownAfter": 2085,
+      "legacyWithAnyPosEvidence": 73571,
+      "legacyWithExternalPosEvidence": 73569,
+      "withAnyPosEvidence": 180688
+    },
+    "esdb": {
+      "defaultCandidateKeys": 183702,
+      "entryRows": 371604,
+      "legacyIntersection": 73457,
+      "lookupKeys": 345202
+    },
+    "specialist": {
+      "esdbIntersection": 151148,
+      "legacyIntersection": 52997,
+      "rawLexicalRecords": 534345,
+      "rawLookupKeys": 973838,
+      "rawMorphologyRows": 1923671,
+      "retainedLookupKeys": 151610,
+      "retainedMorphologyRows": 309968,
+      "retainedSyntaxRecords": 99806,
+      "scope": "all ESDB or legacy forms",
+      "selectedRawRows": 309968
+    },
+    "wordfreq": {
+      "bins": 800,
+      "esdbIntersection": 132312,
+      "legacyIntersection": 58302,
+      "lookupKeys": 321180
+    },
+    "wordnet": {
+      "esdbIntersection": 76606,
+      "legacyIntersection": 44537,
+      "lookupKeys": 127311,
+      "senseRows": 185129,
+      "synsets": 107519
+    }
+  }
+}

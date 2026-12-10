@@ -1,0 +1,11 @@
+{
+  "id": "Xenova/t5-small",
+  "revision": "4e0d91096b13cb313b43a14f35fdbb311a6d9728",
+  "sha256": {
+    "tokenizer.json": "5f0ed8ab5b8cfa9812bb73752f1d80c292e52bcf5a87a144dc9ab2d251056cbb",
+    "onnx/encoder_model_quantized.onnx": "966c5cb80c2805821aa9eac5fb26dcaad44de0fee11b990ffc97500ae83044a7",
+    "onnx/decoder_model_quantized.onnx": "fe424ae0e0f10b6219a2a839c894df55c64158897bfd7dda6db155179cdb6bf4",
+    "config.json": "8965dc57868800ffb28ecec5b67c1f751384995cecc800f7616987ecf7b69f71",
+    "README.md": "a0e60eb39ce54cd10152cf300f393a0de7fdfe004e52f9fc6c3853c476cd2d92"
+  }
+}

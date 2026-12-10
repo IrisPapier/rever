@@ -1,0 +1,24 @@
+{
+  "edition": "public-bibliography",
+  "admittedSha256": {
+    "universe/catalog/works.mjs": "70df39996ac8df77acab904e0aa37523e1e13123fc0c976e349076920318a144",
+    "universe/catalog/introductions.mjs": "8c5d2f46d61ec10220a36c1ca8b1818989a651cc9d22d8d91ee6091d314c8a1e",
+    "universe/catalog/selected-readings.mjs": "0718691562071b32bad06bd47fc48d3f7c9226474bdb1bf9af944b85b634f6a2"
+  },
+  "counts": {
+    "visible": 1616,
+    "archived": 65,
+    "references": 4,
+    "linkOnly": 1680,
+    "englishExcerpts": 5,
+    "originalTexts": 0,
+    "introductions": 0
+  },
+  "englishEditionIds": [
+    "book-of-ruth",
+    "ecclesiastes",
+    "psalm-117",
+    "psalm-23",
+    "song-of-songs"
+  ]
+}
