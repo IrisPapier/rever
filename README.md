@@ -10,6 +10,20 @@ RÊVER is a desktop studio for literary reading and writing under constraints. E
 
 **Technology opens possibilities. Creativity takes flight.**
 
+## Product overview
+
+[![Official English product poster for RÊVER](docs/media/poster-en.webp)](docs/media/poster-en.pdf)
+
+[View the original English A3 poster (PDF)](docs/media/poster-en.pdf)
+
+## Official Product Demo
+
+![Title frame from the official RÊVER product demo, with the brand above Earth](docs/media/demo-cover.webp)
+
+Chinese & English subtitles · Chinese interface
+
+[Download Original Video (MP4, 378.7 MB)](https://github.com/IrisPapier/rever/releases/download/v0.1.0/REVER-Official-Demo-Bilingual.mp4) · [Music and media credits](docs/media/CREDITS.md)
+
 ## Getting started
 
 Install **Node.js 24**, then run this command from the source directory:
@@ -38,7 +52,7 @@ In a scoped Mirror Notebook experiment, indexed search and exhaustive enumeratio
 
 ## Source edition
 
-This edition contains the public catalogue and deterministic source runtime. The competition edition included a wider collection and separate native runtimes and model weights. Standalone native installers and the full competition demo have separate distribution reviews.
+This edition contains the public catalogue and deterministic source runtime. The demo shows the competition edition, which included a wider collection and separate native runtimes and model weights. Public installers for macOS and Windows will be released separately.
 
 Moby pronunciation and acronym evidence is optional. The source works with the bundled dictionaries. Users with authorized access to the official inputs may build the supplementary packs locally. [Optional Moby data](docs/licensing/MOBY-LOCAL.md) · [Mirror Notebook data sources and licences](data/mirror-notebook/NOTICE.md)
 
@@ -46,6 +60,6 @@ The project is researching a Web Edition, including which features can run entir
 
 ## License and contributing
 
-Project-owned code is designated **GNU Affero General Public License v3.0 only** (`AGPL-3.0-only`) within the documented code scope. Third-party components, data, literary texts and brand assets retain their applicable terms.
+Project-owned code within the documented scope is licensed under **GNU Affero General Public License v3.0 only** (`AGPL-3.0-only`). The posters, demo, demo still and brand assets are outside that code licence. Third-party components, data, literary texts and media retain their applicable terms.
 
 [Licence](LICENSE) · [File-level licence scope](release/file-licenses.json) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Brand policy](TRADEMARKS.md) · [Contributing](CONTRIBUTING.md)

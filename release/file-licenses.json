@@ -1141,6 +1141,31 @@
         }
       ]
     },
+    "docs/media/demo-cover.webp": {
+      "spdx": "NOASSERTION",
+      "scope": "official demo still outside the project code licence",
+      "terms": "docs/media/CREDITS.md"
+    },
+    "docs/media/poster-en.pdf": {
+      "spdx": "NOASSERTION",
+      "scope": "original English promotional poster outside the project code licence",
+      "terms": "docs/media/CREDITS.md"
+    },
+    "docs/media/poster-en.webp": {
+      "spdx": "NOASSERTION",
+      "scope": "English promotional poster preview outside the project code licence",
+      "terms": "docs/media/CREDITS.md"
+    },
+    "docs/media/poster-zh-CN.pdf": {
+      "spdx": "NOASSERTION",
+      "scope": "original Chinese promotional poster outside the project code licence",
+      "terms": "docs/media/CREDITS.md"
+    },
+    "docs/media/poster-zh-CN.webp": {
+      "spdx": "NOASSERTION",
+      "scope": "Chinese promotional poster preview outside the project code licence",
+      "terms": "docs/media/CREDITS.md"
+    },
     "universe/assets/orbit-icon.png": {
       "spdx": "NOASSERTION",
       "scope": "project brand image",

@@ -10,6 +10,20 @@ RÊVER · 格外是一款文学阅读与限制性写作工作室。你可以在�
 
 **让技术拓展可能，让创意自由生长。**
 
+## 产品一览
+
+[![RÊVER · 格外官方中文产品海报](docs/media/poster-zh-CN.webp)](docs/media/poster-zh-CN.pdf)
+
+[查看高清中文 A3 海报原件（PDF）](docs/media/poster-zh-CN.pdf)
+
+## 正式演示视频
+
+![正式演示视频的标题画面，RÊVER · 格外字样悬于地球上方](docs/media/demo-cover.webp)
+
+中英双语字幕 · 中文操作界面
+
+[下载原版视频（MP4，378.7 MB）](https://github.com/IrisPapier/rever/releases/download/v0.1.0/REVER-Official-Demo-Bilingual.mp4) · [配乐及媒体署名](docs/media/CREDITS.md)
+
 ## 快速上手
 
 安装 **Node.js 24**，在源码目录运行：
@@ -38,7 +52,7 @@ node scripts/start-local.mjs
 
 ## 源码版范围
 
-源码版提供获准公开的馆藏和确定性运行入口。比赛版有更广的馆藏，并配有独立原生运行时及模型权重。完整原生安装包和参赛演示视频另行审查分发权限。
+源码版提供获准公开的馆藏和确定性运行入口。视频演示的是比赛版，包含更广的馆藏，并配有独立原生运行时及模型权重。macOS 和 Windows 公开安装包将另行发行。
 
 Moby 补充发音和缩略语是可选数据。首发源码可使用随附词库。用户若具备使用官方底本的权利，可在本机生成所需补充包。[Moby 本机构建](docs/licensing/MOBY-LOCAL.md) · [镜像笔记本数据署名与许可](data/mirror-notebook/NOTICE.md)
 
@@ -46,6 +60,6 @@ Web Edition 处于研究阶段，将评估哪些能力可在浏览器中独立�
 
 ## 许可与贡献
 
-项目自有代码在已明确的范围内适用 **GNU Affero General Public License v3.0 only**（`AGPL-3.0-only`）。第三方组件、数据、文学作品及品牌资产各按适用条款处理。
+项目自有代码在已明确的范围内适用 **GNU Affero General Public License v3.0 only**（`AGPL-3.0-only`）。海报、演示视频、视频封面及品牌资产独立于代码许可。第三方组件、数据、文学作品及媒体各按适用条款处理。
 
 [许可全文](LICENSE) · [逐文件许可范围](release/file-licenses.json) · [第三方声明](THIRD_PARTY_NOTICES.md) · [品牌说明](TRADEMARKS.md) · [参与贡献](CONTRIBUTING.md)
