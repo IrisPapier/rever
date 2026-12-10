@@ -38,11 +38,45 @@ The source entry point uses built-in Node.js modules and bundled language data. 
 
 ## Explore the studio
 
-- **Literary Universe.** Browse work records, follow links to their sources, and read five World English Bible excerpts. [Catalogue and imagery credits](universe/THIRD_PARTY.md)
-- **Palindrome Studio.** Use live mirror analysis, classic Word Hint, and Mirror Notebook to compare different continuations. Verify the whole draft when you are ready. [Palindrome Studio notes](integration/PALINDROME-RELEASE.md)
-- **Writing studios.** Check syllables and rhyme in Poetry, explore acrostics and lipograms, or draft slogans and word games.
-- **Global Toolkit.** Use the included dictionaries, form checks, and deterministic search. Model-assisted generation and some linguistic providers require a separate native runtime.
-- **My Galaxy.** Save drafts as stars, then open them to read or revise. Works and reading favourites are stored locally. [Local storage details](integration/PERSONAL-STORAGE.md)
+These clips show the competition build. The public source edition uses the catalogue described below. [Media credits](docs/media/CREDITS.md)
+
+### Literary Universe
+
+Browse work records, follow links to their sources, and read five World English Bible excerpts. [Catalogue and imagery credits](universe/THIRD_PARTY.md)
+
+![The globe rotates as the reader browses literary records by region](docs/media/literary-universe.gif)
+
+[Earth imagery credits](docs/media/CREDITS.md#literary-universe-gif)
+
+### Palindrome Studio
+
+Use live mirror analysis, classic Word Hint, and Mirror Notebook to compare different continuations. Verify the whole draft when you are ready. [Palindrome Studio notes](integration/PALINDROME-RELEASE.md)
+
+![Adding a gap to a palindrome draft updates the mirror analysis and next-word suggestions](docs/media/palindrome-studio.gif)
+
+### Writing studios
+
+Check syllables and rhyme in Poetry, explore acrostics and lipograms, or draft slogans and word games.
+
+![The Poetry studio shows syllable counts and which lines miss the requested ABAB rhyme scheme](docs/media/poetry.gif)
+
+Syllable and rhyme evidence uses [CMUdict](docs/media/CREDITS.md#poetry).
+
+### Global Toolkit
+
+Use the included dictionaries, form checks, and deterministic search. Model-assisted generation and some linguistic providers require a separate native runtime.
+
+![Looking up a meaning returns candidate words and their definitions in the Global Toolkit](docs/media/global-toolkit.gif)
+
+Glosses from the [Open English WordNet team](https://en-word.net/downloads), based on [Princeton WordNet 3.1](https://wordnet.princeton.edu/license-and-commercial-use), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Full attribution](docs/media/CREDITS.md#global-toolkit)
+
+### My Galaxy
+
+Save drafts as stars, then open them to read or revise. Works and reading favourites are stored locally. [Local storage details](integration/PERSONAL-STORAGE.md)
+
+![A flight into My Galaxy reveals demonstration drafts as labelled stars](docs/media/my-galaxy.gif)
+
+[M51 image](https://esahubble.org/images/heic0506a/) by NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app adjusts its colour and applies a mask. [Earth and cloud credits](docs/media/CREDITS.md#literary-universe-gif)
 
 ## LEuC
 
@@ -60,6 +94,6 @@ The project is researching a Web Edition, including which features can run entir
 
 ## License and contributing
 
-Project-owned code within the documented scope is licensed under **GNU Affero General Public License v3.0 only** (`AGPL-3.0-only`). The posters, demo, demo still and brand assets are outside that code licence. Third-party components, data, literary texts and media retain their applicable terms.
+Project-owned code within the documented scope is licensed under **GNU Affero General Public License v3.0 only** (`AGPL-3.0-only`). The posters, demo video, screen recordings, and brand assets are outside that code licence. Third-party components, data, literary texts and media retain their applicable terms.
 
 [Licence](LICENSE) · [File-level licence scope](release/file-licenses.json) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Brand policy](TRADEMARKS.md) · [Contributing](CONTRIBUTING.md)

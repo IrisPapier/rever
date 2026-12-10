@@ -38,11 +38,45 @@ node scripts/start-local.mjs
 
 ## 核心功能
 
-- **文学星海。** 浏览书目、访问原出处，并阅读 5 份 World English Bible 英译选段。[馆藏和影像署名](universe/THIRD_PARTY.md)
-- **回文工作室。** 使用实时镜像分析、经典下一词提示和镜像笔记本探索续写方案，最后可核验全文。[回文工作室说明](integration/PALINDROME-RELEASE.md)
-- **创作工作室。** 核对诗歌音节与韵式，或尝试藏头诗、缺字文、标语和文字游戏。
-- **全局语言工具。** 使用随附词典、形式核验和确定性检索。模型辅助生成及部分语言工具需要独立的原生运行时。
-- **我的星系。** 把草稿保存为恒星，随时打开重读或修改。作品和阅读收藏保存在本机。[本机存储说明](integration/PERSONAL-STORAGE.md)
+以下动图展示参赛版操作。公开源码版所含馆藏范围见下文。[媒体署名](docs/media/CREDITS.md)
+
+### 文学星海
+
+浏览书目、访问原出处，并阅读 5 份 World English Bible 英译选段。[馆藏和影像署名](universe/THIRD_PARTY.md)
+
+![旋转地球并按地区浏览文学书目](docs/media/literary-universe.gif)
+
+[地球影像署名](docs/media/CREDITS.md#literary-universe-gif)
+
+### 回文工作室
+
+使用实时镜像分析、经典下一词提示和镜像笔记本探索续写方案，最后可核验全文。[回文工作室说明](integration/PALINDROME-RELEASE.md)
+
+![在回文草稿中加入缺口，查看实时镜像分析和下一词推荐](docs/media/palindrome-studio.gif)
+
+### 创作工作室
+
+核对诗歌音节与韵式，或尝试藏头诗、缺字文、标语和文字游戏。
+
+![核验诗歌，查看逐行音节及哪些行未达到设定的 ABAB 韵式](docs/media/poetry.gif)
+
+音节和押韵核验使用 [CMUdict](docs/media/CREDITS.md#poetry) 发音数据。
+
+### 全局语言工具
+
+使用随附词典、形式核验和确定性检索。模型辅助生成及部分语言工具需要独立的原生运行时。
+
+![按释义线索检索词汇并查看候选词义](docs/media/global-toolkit.gif)
+
+释义来自 [Open English WordNet 团队](https://en-word.net/downloads)，底本为 [Princeton WordNet 3.1](https://wordnet.princeton.edu/license-and-commercial-use)，适用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[完整署名](docs/media/CREDITS.md#global-toolkit)
+
+### 我的星系
+
+把草稿保存为恒星，随时打开重读或修改。作品和阅读收藏保存在本机。[本机存储说明](integration/PERSONAL-STORAGE.md)
+
+![飞入「我的星系」，查看标有演示草稿标题的恒星](docs/media/my-galaxy.gif)
+
+[M51 影像](https://esahubble.org/images/heic0506a/)署名为 NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA)，适用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。应用对影像做了调色和遮罩处理。[地球和云层影像署名](docs/media/CREDITS.md#literary-universe-gif)
 
 ## LEuC 架构
 
@@ -60,6 +94,6 @@ Web Edition 处于研究阶段，将评估哪些能力可在浏览器中独立�
 
 ## 许可与贡献
 
-项目自有代码在已明确的范围内适用 **GNU Affero General Public License v3.0 only**（`AGPL-3.0-only`）。海报、演示视频、视频封面及品牌资产独立于代码许可。第三方组件、数据、文学作品及媒体各按适用条款处理。
+项目自有代码在已明确的范围内适用 **GNU Affero General Public License v3.0 only**（`AGPL-3.0-only`）。海报、演示视频、界面录屏及品牌资产独立于代码许可。第三方组件、数据、文学作品及媒体各按适用条款处理。
 
 [许可全文](LICENSE) · [逐文件许可范围](release/file-licenses.json) · [第三方声明](THIRD_PARTY_NOTICES.md) · [品牌说明](TRADEMARKS.md) · [参与贡献](CONTRIBUTING.md)

@@ -1146,6 +1146,31 @@
       "scope": "official demo still outside the project code licence",
       "terms": "docs/media/CREDITS.md"
     },
+    "docs/media/global-toolkit.gif": {
+      "spdx": "NOASSERTION",
+      "scope": "product capture with attributed WordNet glosses, outside the project code licence",
+      "terms": "docs/media/CREDITS.md"
+    },
+    "docs/media/literary-universe.gif": {
+      "spdx": "NOASSERTION",
+      "scope": "official demo excerpt outside the project code licence",
+      "terms": "docs/media/CREDITS.md"
+    },
+    "docs/media/my-galaxy.gif": {
+      "spdx": "NOASSERTION",
+      "scope": "product capture with attributed astronomical imagery, outside the project code licence",
+      "terms": "docs/media/CREDITS.md"
+    },
+    "docs/media/palindrome-studio.gif": {
+      "spdx": "NOASSERTION",
+      "scope": "product capture outside the project code licence",
+      "terms": "docs/media/CREDITS.md"
+    },
+    "docs/media/poetry.gif": {
+      "spdx": "NOASSERTION",
+      "scope": "product capture with CMUdict evidence, outside the project code licence",
+      "terms": "docs/media/CREDITS.md"
+    },
     "docs/media/poster-en.pdf": {
       "spdx": "NOASSERTION",
       "scope": "original English promotional poster outside the project code licence",
