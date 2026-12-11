@@ -1,13 +1,15 @@
-# 贡献说明
+# Contributing to RÊVER
 
-请清楚说明修改内容、对应功能及验证方式。涉及代码组合、复制、移植或生成的文件，请记录上游链接、版本、许可证、修改和署名要求。包含 AI 辅助时，请说明用途并人工复核可疑的第三方片段。涉及文献、译文、词库、模型或图像时，请附该版本的权利依据和分发范围。
+**English** · [简体中文](CONTRIBUTING.zh-CN.md)
 
-研发方确定项目自有代码采用 GNU Affero General Public License v3.0 only。已确认属于自有许可范围的单一许可代码，在适用的文件注释中使用：
+Describe what changed, which feature it affects, and how you verified it. If you combine, copy, port, or generate code, record any upstream source, version, licence, modifications, and attribution requirements. If you used AI assistance, explain how you used it and manually review any snippets that may come from a third party. For literary works, translations, dictionaries, models, or images, document the rights and permitted distribution scope for the specific version you used.
+
+RÊVER licenses project-owned code under the GNU Affero General Public License v3.0 only. When a source file is confirmed to fall entirely within that scope, use the following identifier in a file comment, where applicable.
 
 ```text
 SPDX-License-Identifier: AGPL-3.0-only
 ```
 
-有可信来源时保留原版权声明，并使用已核实的权利主体。第三方文件沿用上游许可和署名。混合文件先记录各组成部分，待边界确认再补对应标识。
+Preserve original copyright notices and identify copyright holders using verified sources. Keep the upstream licences and attribution for third-party files. For files that contain material under multiple licences, document the components and verify their scope before adding SPDX identifiers.
 
-贡献授权机制尚待维护方决定。目前没有生效的 CLA、版权转让流程或签署自动化。若维护方今后考虑独立商业授权，会另行说明采用的贡献许可及其范围。
+Contributors currently follow the published repository and upstream licences. A Contributor License Agreement (CLA), copyright assignment, and automated signing remain subject to a maintainer decision. If the maintainer pursues separate commercial licensing, they will publish any applicable contribution terms and their scope.

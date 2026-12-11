@@ -96,4 +96,4 @@ Web Edition 处于研究阶段，将评估哪些能力可在浏览器中独立�
 
 项目自有代码在已明确的范围内适用 **GNU Affero General Public License v3.0 only**（`AGPL-3.0-only`）。海报、演示视频、界面录屏及品牌资产独立于代码许可。第三方组件、数据、文学作品及媒体各按适用条款处理。
 
-[许可全文](LICENSE) · [逐文件许可范围](release/file-licenses.json) · [第三方声明](THIRD_PARTY_NOTICES.md) · [品牌说明](TRADEMARKS.md) · [参与贡献](CONTRIBUTING.md)
+[许可全文](LICENSE) · [逐文件许可范围](release/file-licenses.json) · [第三方声明](THIRD_PARTY_NOTICES.md) · [品牌说明](TRADEMARKS.md) · [参与贡献](CONTRIBUTING.zh-CN.md)
